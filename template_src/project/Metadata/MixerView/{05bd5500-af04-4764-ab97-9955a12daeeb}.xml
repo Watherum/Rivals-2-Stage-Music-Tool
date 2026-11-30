@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="UiMixerView" id="{05bd5500-af04-4764-ab97-9955a12daeeb}">
+		<property name="name">
+			<value>LaReinaTest</value>
+		</property>
+		<relationship name="assignedStrips">
+			<destination>{975272b9-c6db-43fd-8beb-e6c4d152b376}</destination>
+			<destination>{eef9e213-75dd-42e7-8d81-8decd2ca1e62}</destination>
+			<destination>{24e7db93-f178-4052-8f1d-2b8742b58a6a}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{d8e22428-3be1-4a94-be0b-daab5b54df07}</destination>
+		</relationship>
+	</object>
+</objects>

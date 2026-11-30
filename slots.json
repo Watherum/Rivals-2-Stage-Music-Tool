@@ -1,0 +1,205 @@
+[
+ {
+  "key": "aetherianforest",
+  "guid": "{15764dc1-c1e6-4e6b-b835-19279713af81}",
+  "stage": "Aetherian Forest",
+  "skin": "AetherianForest/Skins/Default/StageSkin_AetherianForest",
+  "tab": "competitive"
+ },
+ {
+  "key": "airarmada",
+  "guid": "{9328e308-7d97-48c3-8517-6621420a7a17}",
+  "stage": "Air Armada",
+  "skin": "AirArmada/Skins/Default/StageSkin_AirArmada",
+  "tab": "competitive"
+ },
+ {
+  "key": "armadaflagship",
+  "guid": "{85f8d200-d6f1-400d-9950-9a0ec082dc3b}",
+  "stage": "Armada Flagship",
+  "skin": "MetalRefinery/Skins/ArmadaFlagship/StageSkin_ArmadaFlagship",
+  "tab": "competitive"
+ },
+ {
+  "key": "crystaloasis",
+  "guid": "{b39d8ce6-076f-4329-8dae-cfe6b1236bb9}",
+  "stage": "Crystal Oasis",
+  "skin": "RockWall/Skin/CrystalOasis/StageSkin_CrystalOasis",
+  "tab": "competitive"
+ },
+ {
+  "key": "firecapital",
+  "guid": "{6f39bab7-d2b9-41c4-a603-7e9bb46a4fe5}",
+  "stage": "Fire Capital",
+  "skin": "FireCapital/Skins/Default/StageSkin_FireCapital",
+  "tab": "competitive"
+ },
+ {
+  "key": "firecapitallowpoly",
+  "guid": "{8c0bd97c-e5b4-4804-a7eb-1fbc61994d2a}",
+  "stage": "Fire Capital (low-poly)",
+  "skin": "FireCapital/Skins/LowPolyFireCap/StageSkin_LowPolyFireCap",
+  "tab": "competitive"
+ },
+ {
+  "key": "forestunderstory",
+  "guid": "{75a03b8c-3a6a-4e47-8117-ce1f4a90bd09}",
+  "stage": "Forest Understory",
+  "skin": "ForestUnderstory/Skins/Default/StageSkin_ForestUnderstory",
+  "tab": "competitive"
+ },
+ {
+  "key": "godaidelta",
+  "guid": "{48518e97-ca3e-4130-8b90-3d92a82b6185}",
+  "stage": "Godai Delta",
+  "skin": "GodaiDelta/Skins/Default/StageSkin_GodaiDelta",
+  "tab": "competitive"
+ },
+ {
+  "key": "hodojo",
+  "guid": "{205d6d0e-703e-4583-9fbc-dc62752774b4}",
+  "stage": "Hodojo",
+  "skin": "Hodojo/Skins/Default/StageSkin_Hodojo",
+  "tab": "competitive"
+ },
+ {
+  "key": "hyperboreanharbor",
+  "guid": "{47d8d276-d010-4f43-9018-3b506f6bc863}",
+  "stage": "Hyperborean Harbor",
+  "skin": "HyperboreanHarbor/Skins/Default/StageSkin_HyperboreanHarbor",
+  "tab": "competitive"
+ },
+ {
+  "key": "julesvale",
+  "guid": "{0523400d-1156-436a-925d-4312e3f1568e}",
+  "stage": "Julesvale",
+  "skin": "Julesvale/Skins/Default/StageSkin_Julesvale",
+  "tab": "competitive"
+ },
+ {
+  "key": "merchantport",
+  "guid": "{10047c52-61aa-4a71-beea-05acfb22adbe}",
+  "stage": "Merchant Port",
+  "skin": "MerchantPort/Skins/Default/StageSkin_MerchantPort",
+  "tab": "competitive"
+ },
+ {
+  "key": "metalgraveyard",
+  "guid": "{21af9f32-ac41-424d-a850-823ac0153c2f}",
+  "stage": "Metal Graveyard",
+  "skin": "AetherianForest/Skins/MetalGraveyard/StageSkin_MetalGraveyard",
+  "tab": "competitive"
+ },
+ {
+  "key": "metalrefinery",
+  "guid": "{4e0048bf-780e-47e2-8f28-eecd4ae7ed00}",
+  "stage": "Metal Refinery",
+  "skin": "MetalRefinery/Skins/Default/StageSkin_MetalRefinery",
+  "tab": "competitive"
+ },
+ {
+  "key": "rockwall",
+  "guid": "{8531050b-3642-4e07-8806-8d767e7fd90a}",
+  "stage": "Rock Wall",
+  "skin": "RockWall/Skins/Default/StageSkin_RockWall",
+  "tab": "competitive"
+ },
+ {
+  "key": "rustfields",
+  "guid": "{8a90e591-67ac-42ba-b500-f8e047cecabc}",
+  "stage": "Rustfields",
+  "skin": "ForestUnderstory/Skins/Rustfields/StageSkin_Rustfields",
+  "tab": "competitive"
+ },
+ {
+  "key": "stormsweptpillar",
+  "guid": "{fde648a4-8735-49ce-ba69-f3fc82bf1937}",
+  "stage": "Stormswept Pillar",
+  "skin": "StormsweptPillar/Skins/Default/StageSkin_StormsweptPillar",
+  "tab": "competitive"
+ },
+ {
+  "key": "tempestpeak",
+  "guid": "{2edda502-d389-4e9c-bbc8-d7ee7c52b331}",
+  "stage": "Tempest Peak",
+  "skin": "TempestPeak/Skins/Default/StageSkin_TempestPeak",
+  "tab": "competitive"
+ },
+ {
+  "key": "undergroundarena",
+  "guid": "{3c7065c3-2255-4e40-8385-0139c29cdee9}",
+  "stage": "Underground Arena",
+  "skin": "GodaiDelta/Skins/UndergroundArena/StageSkin_UndergroundArena",
+  "tab": "competitive"
+ },
+ {
+  "key": "armadafleet",
+  "guid": "{5527c409-6dcf-4750-a5f2-ef796e98289a}",
+  "stage": "Armada Fleet",
+  "skin": "ArmadaFleet/Skins/StageSkin_ArmadaFleet",
+  "tab": "casual"
+ },
+ {
+  "key": "crystalvalley",
+  "guid": "{3a319008-70fc-4dde-bd80-3b8a73c71759}",
+  "stage": "Crystal Valley",
+  "skin": "CrystalValley/Skins/StageSkin_CrystalValley",
+  "tab": "casual"
+ },
+ {
+  "key": "firetower",
+  "guid": "{8a15e204-a4e1-417c-82d9-3acd51b9969a}",
+  "stage": "Fire Tower",
+  "skin": "FireTower/Skins/Default/StageSkin_FireTower",
+  "tab": "casual"
+ },
+ {
+  "key": "frozenharbor",
+  "guid": "{52232f40-eba2-41d5-b6b5-28d430638048}",
+  "stage": "Frozen Harbor",
+  "skin": "FrozenHarbor/Skins/Default/StageSkin_FrozenHarbor",
+  "tab": "casual"
+ },
+ {
+  "key": "julesvaleskyline",
+  "guid": "{4ba83a5b-44f7-4a9a-a5c2-91df0ff8fd75}",
+  "stage": "Julesvale Skyline",
+  "skin": "JulesvaleSkyline/Skin/StageSkin_JulesvaleSkyline",
+  "tab": "casual"
+ },
+ {
+  "key": "sinkingshipwreck",
+  "guid": "{9654765c-635c-462a-b88e-56ef789c7af5}",
+  "stage": "Sinking Shipwreck",
+  "skin": "SinkingShipWreck/Skins/Default/StageSkin_SinkingShipwreck",
+  "tab": "casual"
+ },
+ {
+  "key": "thunderoustempestpeak",
+  "guid": "{0b0864ae-3642-410d-abde-0e2c2762ebfe}",
+  "stage": "Thunderous Tempest Peak",
+  "skin": "ThunderousTempestPeak/Skin/StageSkin_ThunderousTempestPeak",
+  "tab": "casual"
+ },
+ {
+  "key": "trainingdojo",
+  "guid": "{1fb31807-70b7-4a31-b5a1-8b21633d18a3}",
+  "stage": "Training Dojo",
+  "skin": "TrainingDojo/Skins/StageSkin_TrainingDojo",
+  "tab": "casual"
+ },
+ {
+  "key": "treetopbridge",
+  "guid": "{84fe0ba0-5e0b-440f-a4b1-a8d2ad6862a1}",
+  "stage": "Treetop Bridge",
+  "skin": "TreeTopBridge/Skin/Default/StageSkin_TreeTopBridge",
+  "tab": "casual"
+ },
+ {
+  "key": "wallrun",
+  "guid": "{04d4d968-823e-4ed6-9739-4c32bea69dae}",
+  "stage": "Wall Run",
+  "skin": "WallRun/Skin/StageSkin_WallRun",
+  "tab": "casual"
+ }
+]

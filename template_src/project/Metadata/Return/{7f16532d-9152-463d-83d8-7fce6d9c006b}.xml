@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerReturn" id="{7f16532d-9152-463d-83d8-7fce6d9c006b}">
+		<property name="name">
+			<value>VO_Verb_Placeholder</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{ab2a2a5d-d436-43b2-8941-958beddeb515}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{9dae57de-73f2-4428-956f-7ff621e54d11}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{b75626c0-3cab-4cb4-9543-c14535deecc6}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{ab2a2a5d-d436-43b2-8941-958beddeb515}">
+		<relationship name="effects">
+			<destination>{e4fb7ac9-413d-4caf-8a4d-2d5f5706efe4}</destination>
+			<destination>{6aaf5950-1518-4716-9ed0-7dd5e030f6ac}</destination>
+			<destination>{6b5f7233-12f3-4fbf-9580-7e8d94f4ad37}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{9dae57de-73f2-4428-956f-7ff621e54d11}" />
+	<object class="HighpassSimpleEffect" id="{e4fb7ac9-413d-4caf-8a4d-2d5f5706efe4}">
+		<property name="cutoff">
+			<value>200</value>
+		</property>
+	</object>
+	<object class="SFXReverbEffect" id="{6aaf5950-1518-4716-9ed0-7dd5e030f6ac}">
+		<property name="earlyDelay">
+			<value>10</value>
+		</property>
+		<property name="lateDelay">
+			<value>25</value>
+		</property>
+		<property name="HFDecayRatio">
+			<value>49.5</value>
+		</property>
+		<property name="highCut">
+			<value>7500</value>
+		</property>
+		<property name="earlyLateMix">
+			<value>35</value>
+		</property>
+		<property name="wetLevel">
+			<value>-22</value>
+		</property>
+		<property name="dryLevel">
+			<value>-80</value>
+		</property>
+	</object>
+	<object class="MixerBusFader" id="{6b5f7233-12f3-4fbf-9580-7e8d94f4ad37}" />
+</objects>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{186c4f4c-3a66-4e77-acb6-6f14a3e8addc}">
+		<property name="color">
+			<value>Magenta</value>
+		</property>
+		<property name="name">
+			<value>SFX</value>
+		</property>
+		<relationship name="masters">
+			<destination>{d8ee151f-ede9-4648-a096-1dc3cf4902d0}</destination>
+		</relationship>
+		<relationship name="effectChain">
+			<destination>{8607538f-f1fe-4746-830e-a2c833b26191}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{60cdbf23-cde7-471f-8629-01033dd4dd94}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{89e68b53-af44-49e2-8836-df537447145e}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{8607538f-f1fe-4746-830e-a2c833b26191}">
+		<relationship name="effects">
+			<destination>{68f91ee5-6fd4-4d98-81dc-e7b87a5c48c8}</destination>
+			<destination>{8a70e6d1-ac5c-4d7a-94df-cc042c4c10f8}</destination>
+			<destination>{137ed513-a5c7-4524-8f5f-dbb3413d08f9}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{60cdbf23-cde7-471f-8629-01033dd4dd94}" />
+	<object class="MixerBusFader" id="{68f91ee5-6fd4-4d98-81dc-e7b87a5c48c8}" />
+	<object class="MultibandDynamicsEffect" id="{8a70e6d1-ac5c-4d7a-94df-cc042c4c10f8}">
+		<property name="wetDryEnabled">
+			<value>true</value>
+		</property>
+		<property name="wetMix">
+			<value>0</value>
+		</property>
+		<property name="lowerFrequency">
+			<value>150</value>
+		</property>
+		<property name="upperFrequency">
+			<value>2250</value>
+		</property>
+		<property name="gainA">
+			<value>-10</value>
+		</property>
+		<property name="thresholdA">
+			<value>-12</value>
+		</property>
+		<property name="thresholdB">
+			<value>-11</value>
+		</property>
+		<property name="thresholdC">
+			<value>-12</value>
+		</property>
+		<property name="ratioA">
+			<value>1.30000007</value>
+		</property>
+		<property name="ratioB">
+			<value>1</value>
+		</property>
+		<property name="ratioC">
+			<value>1.30000007</value>
+		</property>
+		<property name="attackA">
+			<value>10</value>
+		</property>
+		<property name="attackB">
+			<value>10</value>
+		</property>
+		<property name="attackC">
+			<value>10</value>
+		</property>
+		<property name="releaseA">
+			<value>80</value>
+		</property>
+		<property name="releaseB">
+			<value>80</value>
+		</property>
+		<property name="releaseC">
+			<value>80</value>
+		</property>
+		<property name="gainMakeUpA">
+			<value>15</value>
+		</property>
+		<property name="gainMakeUpB">
+			<value>4</value>
+		</property>
+		<property name="gainMakeUpC">
+			<value>5</value>
+		</property>
+	</object>
+	<object class="GainEffect" id="{137ed513-a5c7-4524-8f5f-dbb3413d08f9}">
+		<property name="wetDryEnabled">
+			<value>true</value>
+		</property>
+		<property name="wetMix">
+			<value>0</value>
+		</property>
+		<property name="gain">
+			<value>-3</value>
+		</property>
+	</object>
+</objects>

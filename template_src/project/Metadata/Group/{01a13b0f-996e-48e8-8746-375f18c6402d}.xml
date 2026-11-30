@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{01a13b0f-996e-48e8-8746-375f18c6402d}">
+		<property name="color">
+			<value>Blue</value>
+		</property>
+		<property name="name">
+			<value>Announcer</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{fc2b6445-83db-4560-92d2-88060afec050}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{7e972aa5-495b-4a1b-8ff0-7a0b7dbe0888}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{89e68b53-af44-49e2-8836-df537447145e}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{fc2b6445-83db-4560-92d2-88060afec050}">
+		<relationship name="effects">
+			<destination>{938f6332-bf21-47f8-a03b-c2dcbd9dc01c}</destination>
+			<destination>{14715244-cb2a-48b9-aba8-08413a8737de}</destination>
+			<destination>{d0f947a4-1a2f-4bfe-a27f-2f013edc97f5}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{7e972aa5-495b-4a1b-8ff0-7a0b7dbe0888}" />
+	<object class="MixerBusFader" id="{938f6332-bf21-47f8-a03b-c2dcbd9dc01c}" />
+	<object class="LimiterEffect" id="{14715244-cb2a-48b9-aba8-08413a8737de}">
+		<property name="ceiling">
+			<value>-1</value>
+		</property>
+	</object>
+	<object class="Sidechain" id="{d0f947a4-1a2f-4bfe-a27f-2f013edc97f5}" />
+</objects>

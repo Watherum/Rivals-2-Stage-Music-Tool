@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{1020e0fc-e22d-4e67-86d0-4d63d4c0caf2}">
+		<property name="color">
+			<value>Green</value>
+		</property>
+		<property name="volume">
+			<value>-1.5</value>
+		</property>
+		<property name="name">
+			<value>Hits</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{c99bc721-1e97-4300-b179-33a57b026123}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{4724303b-c6ec-4d86-89eb-b8ca6ae2c9fb}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{657a3596-093f-4a5a-ac2b-b83815059095}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{c99bc721-1e97-4300-b179-33a57b026123}">
+		<relationship name="effects">
+			<destination>{fa4a3f67-925c-4fd2-9060-add599462800}</destination>
+			<destination>{d6354b5d-91e5-44db-806c-e1b578105216}</destination>
+			<destination>{984f24a7-5a56-4815-b853-daa4d0a3d70f}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{4724303b-c6ec-4d86-89eb-b8ca6ae2c9fb}" />
+	<object class="MixerBusFader" id="{fa4a3f67-925c-4fd2-9060-add599462800}" />
+	<object class="SpectralSidechain" id="{d6354b5d-91e5-44db-806c-e1b578105216}">
+		<property name="minimumFrequency">
+			<value>20</value>
+		</property>
+		<property name="maximumFrequency">
+			<value>300</value>
+		</property>
+	</object>
+	<object class="SpectralSidechain" id="{984f24a7-5a56-4815-b853-daa4d0a3d70f}">
+		<property name="minimumFrequency">
+			<value>300</value>
+		</property>
+		<property name="maximumFrequency">
+			<value>22000</value>
+		</property>
+	</object>
+</objects>

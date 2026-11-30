@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="UiMixerView" id="{40e3522f-8276-479e-96e2-e28d92019326}">
+		<property name="name">
+			<value>SFX</value>
+		</property>
+		<relationship name="assignedStrips">
+			<destination>{1020e0fc-e22d-4e67-86d0-4d63d4c0caf2}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{d8e22428-3be1-4a94-be0b-daab5b54df07}</destination>
+		</relationship>
+	</object>
+</objects>

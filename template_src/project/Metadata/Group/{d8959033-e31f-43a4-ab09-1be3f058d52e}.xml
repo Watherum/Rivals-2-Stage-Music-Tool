@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{d8959033-e31f-43a4-ab09-1be3f058d52e}">
+		<property name="color">
+			<value>Cyan</value>
+		</property>
+		<property name="name">
+			<value>UGC_VO</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{1eb742d3-6338-4ff9-b348-238eb191835f}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{7dd6dfd4-782a-417a-8b16-998b37b49ba9}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{b75626c0-3cab-4cb4-9543-c14535deecc6}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{1eb742d3-6338-4ff9-b348-238eb191835f}">
+		<relationship name="effects">
+			<destination>{ad292630-f349-403e-863b-7471ffc07424}</destination>
+			<destination>{0d8c60fb-8258-42c7-a9aa-07f83736b64d}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{7dd6dfd4-782a-417a-8b16-998b37b49ba9}" />
+	<object class="MixerBusFader" id="{ad292630-f349-403e-863b-7471ffc07424}" />
+	<object class="MixerSend" id="{0d8c60fb-8258-42c7-a9aa-07f83736b64d}">
+		<property name="level">
+			<value>0</value>
+		</property>
+		<property name="inputFormat">
+			<value>0</value>
+		</property>
+		<relationship name="mixerReturn">
+			<destination>{7f16532d-9152-463d-83d8-7fce6d9c006b}</destination>
+		</relationship>
+	</object>
+</objects>

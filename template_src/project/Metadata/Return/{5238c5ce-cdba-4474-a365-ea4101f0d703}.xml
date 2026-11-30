@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerReturn" id="{5238c5ce-cdba-4474-a365-ea4101f0d703}">
+		<property name="name">
+			<value>Victory_Return_VO</value>
+		</property>
+		<relationship name="masters">
+			<destination>{9d808e4b-5be8-4f58-8c85-3405f6b5dcf4}</destination>
+		</relationship>
+		<relationship name="effectChain">
+			<destination>{ac271b58-314a-4638-85be-1b9c78eb4576}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{557653fb-0c07-4305-a7a1-8ece24b71052}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{304389b3-3fce-4622-9f1c-41d5050f4b68}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{ac271b58-314a-4638-85be-1b9c78eb4576}">
+		<relationship name="effects">
+			<destination>{fffb3e66-b27e-4ef1-9bad-50ca9f01f4ca}</destination>
+			<destination>{3f72e6ea-8c07-42a0-8822-6bc4ea45047c}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{557653fb-0c07-4305-a7a1-8ece24b71052}" />
+	<object class="GainEffect" id="{fffb3e66-b27e-4ef1-9bad-50ca9f01f4ca}">
+		<relationship name="automators">
+			<destination>{30bfd743-eddc-4362-8c28-b76433865ef2}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusFader" id="{3f72e6ea-8c07-42a0-8822-6bc4ea45047c}" />
+	<object class="Automator" id="{30bfd743-eddc-4362-8c28-b76433865ef2}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>gain</value>
+		</property>
+	</object>
+</objects>

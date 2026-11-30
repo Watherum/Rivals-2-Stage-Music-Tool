@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{7b35f56a-74ec-47a0-812d-f4cc8131d099}">
+		<property name="color">
+			<value>Yellow</value>
+		</property>
+		<property name="volume">
+			<value>-2</value>
+		</property>
+		<property name="name">
+			<value>Animation</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{171f337c-c4c1-411e-82fe-d90378d38578}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{afda5b5d-ce96-4146-8f72-eafc77844ff6}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{89e68b53-af44-49e2-8836-df537447145e}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{171f337c-c4c1-411e-82fe-d90378d38578}">
+		<relationship name="effects">
+			<destination>{e9db4337-c6a2-42b4-82fe-ab9d40bc56b3}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{afda5b5d-ce96-4146-8f72-eafc77844ff6}" />
+	<object class="MixerBusFader" id="{e9db4337-c6a2-42b4-82fe-ab9d40bc56b3}" />
+</objects>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EffectPreset" id="{8814138d-b589-4643-8bd1-d15974c4419e}">
+		<property name="name">
+			<value>Hits_Heavy</value>
+		</property>
+		<relationship name="folder">
+			<destination>{22389d97-1ea9-4ece-937b-b33d92496240}</destination>
+		</relationship>
+		<relationship name="effect">
+			<destination>{3c598c2b-af02-40bd-a363-8d56fbbe064a}</destination>
+		</relationship>
+	</object>
+	<object class="EffectChain" id="{3c598c2b-af02-40bd-a363-8d56fbbe064a}">
+		<relationship name="effects">
+			<destination>{7ff5bdf2-0d3e-4cac-abc0-6329d0f3f524}</destination>
+		</relationship>
+	</object>
+	<object class="GainEffect" id="{7ff5bdf2-0d3e-4cac-abc0-6329d0f3f524}">
+		<property name="gain">
+			<value>-1</value>
+		</property>
+	</object>
+</objects>

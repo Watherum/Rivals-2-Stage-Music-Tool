@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{657a3596-093f-4a5a-ac2b-b83815059095}">
+		<property name="color">
+			<value>Magenta</value>
+		</property>
+		<property name="name">
+			<value>Universal</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{50e39177-bffd-4f12-bf28-bfefd9c4fe49}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{1f217b9c-8f10-4fe8-a675-ad8afae2ea4c}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{186c4f4c-3a66-4e77-acb6-6f14a3e8addc}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{50e39177-bffd-4f12-bf28-bfefd9c4fe49}">
+		<relationship name="effects">
+			<destination>{2a0b7dc9-c2c1-477f-8a89-253bea9c3442}</destination>
+			<destination>{52fa1a00-52b0-4d7d-83aa-a7858f87a64e}</destination>
+			<destination>{23054f21-c00d-4951-aed2-e4073e3af13e}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{1f217b9c-8f10-4fe8-a675-ad8afae2ea4c}" />
+	<object class="MixerBusFader" id="{2a0b7dc9-c2c1-477f-8a89-253bea9c3442}" />
+	<object class="Sidechain" id="{52fa1a00-52b0-4d7d-83aa-a7858f87a64e}" />
+	<object class="MixerSend" id="{23054f21-c00d-4951-aed2-e4073e3af13e}">
+		<property name="level">
+			<value>0</value>
+		</property>
+		<property name="inputFormat">
+			<value>0</value>
+		</property>
+		<relationship name="mixerReturn">
+			<destination>{9c175ced-3adc-4592-94e6-329a0fdf90ff}</destination>
+		</relationship>
+	</object>
+</objects>

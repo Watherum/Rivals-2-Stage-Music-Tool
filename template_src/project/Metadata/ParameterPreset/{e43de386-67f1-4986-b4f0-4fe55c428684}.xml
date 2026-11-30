@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{e43de386-67f1-4986-b4f0-4fe55c428684}">
+		<property name="name">
+			<value>current_key</value>
+		</property>
+		<relationship name="folder">
+			<destination>{2b0bbf70-4e6e-4c3e-8ea2-42466095d709}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{e61cf87a-bb53-44ce-9e9b-7ad7eb997a16}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{e61cf87a-bb53-44ce-9e9b-7ad7eb997a16}">
+		<property name="parameterType">
+			<value>2</value>
+		</property>
+		<property name="maximum">
+			<value>12</value>
+		</property>
+		<property name="enumerationLabels">
+			<value>C</value>
+			<value>Db</value>
+			<value>D</value>
+			<value>Eb</value>
+			<value>E</value>
+			<value>F</value>
+			<value>Gb</value>
+			<value>G</value>
+			<value>Ab</value>
+			<value>A</value>
+			<value>Bb</value>
+			<value>B</value>
+		</property>
+		<property name="isGlobal">
+			<value>true</value>
+		</property>
+		<property name="initialValue">
+			<value>7</value>
+		</property>
+		<property name="isExposedRecursively">
+			<value>false</value>
+		</property>
+	</object>
+</objects>

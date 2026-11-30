@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="UiMixerView" id="{773340fe-832f-481c-ba44-fd6b083626ca}">
+		<property name="name">
+			<value>Hits</value>
+		</property>
+		<relationship name="assignedStrips">
+			<destination>{1020e0fc-e22d-4e67-86d0-4d63d4c0caf2}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{d8e22428-3be1-4a94-be0b-daab5b54df07}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -1,0 +1,234 @@
+[
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_armadaflagship",
+  "wav": "StageMusic/mus_stage_armadaflagship.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_tempestpeak",
+  "wav": "StageMusic/mus_stage_tempestpeak.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_julesvale",
+  "wav": "StageMusic/mus_stage_julesvale.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_merchantport",
+  "wav": "StageMusic/mus_stage_merchantport.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_undergroundarena",
+  "wav": "StageMusic/mus_stage_undergroundarena.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_godaidelta",
+  "wav": "StageMusic/mus_stage_godaidelta.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_crystaloasis",
+  "wav": "StageMusic/mus_stage_crystaloasis.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_aetherianforest",
+  "wav": "StageMusic/mus_stage_aetherianforest.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_metalgraveyard",
+  "wav": "StageMusic/mus_stage_metalgraveyard.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_rockwall",
+  "wav": "StageMusic/mus_stage_rockwall.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_firecapital",
+  "wav": "StageMusic/mus_stage_firecapital.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_hyperboreanharbor",
+  "wav": "StageMusic/mus_stage_hyperboreanharbor.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_metalrefinery",
+  "wav": "StageMusic/mus_stage_metalrefinery.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_firecapitallowpoly",
+  "wav": "StageMusic/mus_stage_firecapitallowpoly.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_hodojo",
+  "wav": "StageMusic/mus_stage_hodojo.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_forestunderstory",
+  "wav": "StageMusic/mus_stage_forestunderstory.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_rustfields",
+  "wav": "StageMusic/mus_stage_rustfields.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_stormsweptpillar",
+  "wav": "StageMusic/mus_stage_stormsweptpillar.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_airarmada",
+  "wav": "StageMusic/mus_stage_airarmada.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_armadafleet",
+  "wav": "StageMusic/mus_stage_armadafleet.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_crystalvalley",
+  "wav": "StageMusic/mus_stage_crystalvalley.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_firetower",
+  "wav": "StageMusic/mus_stage_firetower.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_frozenharbor",
+  "wav": "StageMusic/mus_stage_frozenharbor.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_julesvaleskyline",
+  "wav": "StageMusic/mus_stage_julesvaleskyline.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_sinkingshipwreck",
+  "wav": "StageMusic/mus_stage_sinkingshipwreck.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_thunderoustempestpeak",
+  "wav": "StageMusic/mus_stage_thunderoustempestpeak.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_trainingdojo",
+  "wav": "StageMusic/mus_stage_trainingdojo.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_treetopbridge",
+  "wav": "StageMusic/mus_stage_treetopbridge.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_wallrun",
+  "wav": "StageMusic/mus_stage_wallrun.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ }
+]

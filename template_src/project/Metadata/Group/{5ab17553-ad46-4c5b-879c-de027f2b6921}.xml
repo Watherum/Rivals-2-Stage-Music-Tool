@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{5ab17553-ad46-4c5b-879c-de027f2b6921}">
+		<property name="color">
+			<value>Red</value>
+		</property>
+		<property name="name">
+			<value>UGC_Item</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{9af49813-5fa3-4c68-b1df-ff6fda5258ba}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{4db5997f-906e-4b6e-8d07-32a1b9ef8d9b}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{906696f9-8bbb-47d4-b1c7-e57f61bdc5e8}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{9af49813-5fa3-4c68-b1df-ff6fda5258ba}">
+		<relationship name="effects">
+			<destination>{a533ef29-81a9-41c2-8957-f957b77c13ed}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{4db5997f-906e-4b6e-8d07-32a1b9ef8d9b}" />
+	<object class="MixerBusFader" id="{a533ef29-81a9-41c2-8957-f957b77c13ed}" />
+</objects>

@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EffectPreset" id="{b8d53b0f-c4be-4877-a641-1acfc22f8fb7}">
+		<property name="name">
+			<value>2D_Panner</value>
+		</property>
+		<relationship name="folder">
+			<destination>{55ac73e8-8482-4780-ad0e-4c744a6b034a}</destination>
+		</relationship>
+		<relationship name="effect">
+			<destination>{3d8ef0cf-3e72-4f24-a02d-1bfacace795b}</destination>
+		</relationship>
+	</object>
+	<object class="PannerEffect" id="{3d8ef0cf-3e72-4f24-a02d-1bfacace795b}">
+		<property name="overridingOutputFormat">
+			<value>1</value>
+		</property>
+		<relationship name="automators">
+			<destination>{7f29bc1d-bef3-42e7-8031-d51bbac8dab6}</destination>
+		</relationship>
+	</object>
+	<object class="Automator" id="{7f29bc1d-bef3-42e7-8031-d51bbac8dab6}">
+		<property name="nameOfPropertyBeingAutomated">
+			<value>stereoPan</value>
+		</property>
+		<relationship name="automationCurves">
+			<destination>{924da52c-4407-4f2d-abb1-76cdde6189d7}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationCurve" id="{924da52c-4407-4f2d-abb1-76cdde6189d7}">
+		<relationship name="parameter">
+			<destination>{f85cdc64-930c-428d-86fd-a506f4fd0b9b}</destination>
+		</relationship>
+		<relationship name="automationPoints">
+			<destination>{f4127563-1530-4392-bb3a-d4c7dbee3e73}</destination>
+			<destination>{1967fb03-2274-4337-8986-f59fa13776d4}</destination>
+			<destination>{097b2dbf-9164-4161-9daf-3a5c2d2a8a9e}</destination>
+			<destination>{9ccc21e0-a11c-4584-a96f-9e8a5020bea5}</destination>
+			<destination>{ebfdaddb-e7a7-4a8f-975c-a936ae1b9af3}</destination>
+		</relationship>
+	</object>
+	<object class="AutomationPoint" id="{f4127563-1530-4392-bb3a-d4c7dbee3e73}">
+		<property name="position">
+			<value>0</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{1967fb03-2274-4337-8986-f59fa13776d4}">
+		<property name="position">
+			<value>1</value>
+		</property>
+		<property name="value">
+			<value>90</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{097b2dbf-9164-4161-9daf-3a5c2d2a8a9e}">
+		<property name="position">
+			<value>-1</value>
+		</property>
+		<property name="value">
+			<value>-90</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{9ccc21e0-a11c-4584-a96f-9e8a5020bea5}">
+		<property name="position">
+			<value>-0.050000000000000003</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
+	<object class="AutomationPoint" id="{ebfdaddb-e7a7-4a8f-975c-a936ae1b9af3}">
+		<property name="position">
+			<value>0.050000000000000003</value>
+		</property>
+		<property name="value">
+			<value>0</value>
+		</property>
+	</object>
+</objects>

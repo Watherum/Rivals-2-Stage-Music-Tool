@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerMaster" id="{89e68b53-af44-49e2-8836-df537447145e}">
+		<property name="name">
+			<value>Master Bus</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{836ec3fb-3ec0-4926-b959-56c3603043be}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{6f99d14a-d320-4949-826f-8f618bcd11cd}</destination>
+		</relationship>
+		<relationship name="mixer">
+			<destination>{d8e22428-3be1-4a94-be0b-daab5b54df07}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{836ec3fb-3ec0-4926-b959-56c3603043be}">
+		<relationship name="effects">
+			<destination>{73ee97da-ea5f-4f81-bdb8-c871becab056}</destination>
+			<destination>{0a2c1ce2-a1f9-4922-9326-af41ae46e91c}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{6f99d14a-d320-4949-826f-8f618bcd11cd}">
+		<property name="surroundStereoSeparation">
+			<value>180</value>
+		</property>
+		<property name="overridingOutputFormat">
+			<value>2</value>
+		</property>
+	</object>
+	<object class="MixerBusFader" id="{73ee97da-ea5f-4f81-bdb8-c871becab056}" />
+	<object class="LimiterEffect" id="{0a2c1ce2-a1f9-4922-9326-af41ae46e91c}">
+		<property name="ceiling">
+			<value>-1</value>
+		</property>
+		<property name="release">
+			<value>50</value>
+		</property>
+	</object>
+</objects>

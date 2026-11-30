@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EffectPreset" id="{1ceba2d8-bbfd-4f41-b861-3f40cbe4a6a0}">
+		<property name="name">
+			<value>Hits_Weak</value>
+		</property>
+		<relationship name="folder">
+			<destination>{22389d97-1ea9-4ece-937b-b33d92496240}</destination>
+		</relationship>
+		<relationship name="effect">
+			<destination>{d20d2710-5687-4a88-b1bf-95e62d5bbe1b}</destination>
+		</relationship>
+	</object>
+	<object class="EffectChain" id="{d20d2710-5687-4a88-b1bf-95e62d5bbe1b}">
+		<relationship name="effects">
+			<destination>{558a903f-062d-47a9-b98d-66d8aa32087a}</destination>
+		</relationship>
+	</object>
+	<object class="GainEffect" id="{558a903f-062d-47a9-b98d-66d8aa32087a}" />
+</objects>

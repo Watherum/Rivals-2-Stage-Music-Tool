@@ -1,0 +1,6 @@
+{
+ "metalrefinery": {
+  "MetalRefinery/Skins/Default/MGA_Left_Platform_Renderer": "MetalRefinery/Skins/Default/MetalRefinery_Left_Platform_Renderer",
+  "MetalRefinery/Skins/Default/MGA_Right_Platform_Renderer": "MetalRefinery/Skins/Default/MetalRefinery_Right_Platform_Renderer"
+ }
+}

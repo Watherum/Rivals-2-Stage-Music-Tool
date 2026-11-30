@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerReturn" id="{91502d1d-2dde-49bb-84ae-1bff0bae1fa6}">
+		<property name="name">
+			<value>Victory_Return_SFX</value>
+		</property>
+		<relationship name="masters">
+			<destination>{d8ee151f-ede9-4648-a096-1dc3cf4902d0}</destination>
+		</relationship>
+		<relationship name="effectChain">
+			<destination>{29da0d9b-2221-4917-a92b-92f60537a337}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{f4f79176-caf5-4718-a910-40a417af2266}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{304389b3-3fce-4622-9f1c-41d5050f4b68}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{29da0d9b-2221-4917-a92b-92f60537a337}">
+		<relationship name="effects">
+			<destination>{63f357f7-044b-44f5-96dc-c35e9debe767}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{f4f79176-caf5-4718-a910-40a417af2266}" />
+	<object class="MixerBusFader" id="{63f357f7-044b-44f5-96dc-c35e9debe767}" />
+</objects>

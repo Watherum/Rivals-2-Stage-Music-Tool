@@ -1,0 +1,58 @@
+# --- personal: your game folder and the music files you picked ---
+settings.json
+settings*.json
+
+# --- music and built banks (may hold copyrighted audio) ---
+backup/
+build/
+*.7z
+*.zip
+*.wav
+*.mp3
+*.ogg
+*.flac
+*.m4a
+*.opus
+*.fsb
+# the 1-second placeholder clips of the empty template project are fine
+!template_src/project/Assets/StageMusic/*.wav
+
+# --- exe packaging output (contains ffmpeg, 100+ MB) ---
+dist/
+build_exe_work/
+*.spec
+
+# --- test output: built banks, renders, measurements, window pictures ---
+test/*
+!test/*.py
+
+# --- dev cook: raw game files from the mod kit, logs with local paths ---
+dev/cook/
+dev/kit_skins/
+dev/out/
+
+# --- third-party source kept for reference ---
+research/fsb5-1.0.tar.gz
+research/fsb5_src/
+
+# --- logs, caches, editor files ---
+*.log
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+
+# --- your own folder locations for the developer scripts ---
+local_paths.json
+
+# --- one-off scripts for the private original music pack ---
+dev/level_original_pack.py
+test/make_test.py
+research/voggs.py
+
+# --- FMOD Studio per-user state and build cache ---
+template_src/project/.user/
+template_src/project/.cache/
+template_src/project/.unsaved/

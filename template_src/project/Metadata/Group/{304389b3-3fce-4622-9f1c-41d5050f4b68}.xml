@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{304389b3-3fce-4622-9f1c-41d5050f4b68}">
+		<property name="color">
+			<value>Yellow</value>
+		</property>
+		<property name="volume">
+			<value>1</value>
+		</property>
+		<property name="name">
+			<value>Victory</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{086f02f2-1626-4153-a0c8-e410c441552a}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{a4da3bf2-1135-4419-885c-c5bf21847548}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{7b35f56a-74ec-47a0-812d-f4cc8131d099}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{086f02f2-1626-4153-a0c8-e410c441552a}">
+		<relationship name="effects">
+			<destination>{96f62ef8-7726-472b-ada9-6e0c22383445}</destination>
+			<destination>{330b0812-c28c-42d7-b9d3-666852a1a40e}</destination>
+			<destination>{3636f8ed-9b7e-4235-b571-1312c0ddc6da}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{a4da3bf2-1135-4419-885c-c5bf21847548}" />
+	<object class="MixerBusFader" id="{96f62ef8-7726-472b-ada9-6e0c22383445}" />
+	<object class="LimiterEffect" id="{330b0812-c28c-42d7-b9d3-666852a1a40e}">
+		<property name="ceiling">
+			<value>-1</value>
+		</property>
+		<property name="release">
+			<value>50</value>
+		</property>
+	</object>
+	<object class="LoudnessMeter" id="{3636f8ed-9b7e-4235-b571-1312c0ddc6da}" />
+</objects>

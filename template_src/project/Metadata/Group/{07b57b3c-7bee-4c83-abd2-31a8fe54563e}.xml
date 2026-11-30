@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{07b57b3c-7bee-4c83-abd2-31a8fe54563e}">
+		<property name="color">
+			<value>Magenta</value>
+		</property>
+		<property name="volume">
+			<value>-2</value>
+		</property>
+		<property name="name">
+			<value>Character</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{bc7ea1fc-48e8-4c75-a170-08e10736d657}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{0b1bf4e3-1d7d-4cc9-930a-4865fed8b357}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{186c4f4c-3a66-4e77-acb6-6f14a3e8addc}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{bc7ea1fc-48e8-4c75-a170-08e10736d657}">
+		<relationship name="effects">
+			<destination>{10e54142-8be6-46d0-88a8-4375afe2f129}</destination>
+			<destination>{7a3d40b4-71d9-41a5-af2c-0a3cbb10ea77}</destination>
+			<destination>{71e6d9de-fe00-4192-9e58-93f402fe94c7}</destination>
+			<destination>{4d39da48-2041-4c53-a48b-2089996bdca8}</destination>
+			<destination>{a198fe43-39bc-4bcb-a4be-f5c1156d7b60}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{0b1bf4e3-1d7d-4cc9-930a-4865fed8b357}" />
+	<object class="MixerBusFader" id="{10e54142-8be6-46d0-88a8-4375afe2f129}" />
+	<object class="Sidechain" id="{7a3d40b4-71d9-41a5-af2c-0a3cbb10ea77}" />
+	<object class="DistortionEffect" id="{71e6d9de-fe00-4192-9e58-93f402fe94c7}">
+		<property name="level">
+			<value>0.099999994</value>
+		</property>
+	</object>
+	<object class="CompressorEffect" id="{4d39da48-2041-4c53-a48b-2089996bdca8}">
+		<property name="threshold">
+			<value>-15</value>
+		</property>
+		<property name="ratio">
+			<value>3</value>
+		</property>
+		<property name="attackTime">
+			<value>30</value>
+		</property>
+		<property name="releaseTime">
+			<value>62</value>
+		</property>
+	</object>
+	<object class="MixerSend" id="{a198fe43-39bc-4bcb-a4be-f5c1156d7b60}">
+		<property name="level">
+			<value>0</value>
+		</property>
+		<property name="inputFormat">
+			<value>0</value>
+		</property>
+		<relationship name="mixerReturn">
+			<destination>{9c175ced-3adc-4592-94e6-329a0fdf90ff}</destination>
+		</relationship>
+	</object>
+</objects>

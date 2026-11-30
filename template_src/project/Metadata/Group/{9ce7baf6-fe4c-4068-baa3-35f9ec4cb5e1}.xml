@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{9ce7baf6-fe4c-4068-baa3-35f9ec4cb5e1}">
+		<property name="color">
+			<value>Green Light 2</value>
+		</property>
+		<property name="name">
+			<value>Weak</value>
+		</property>
+		<relationship name="effectChain">
+			<destination>{436e72af-3f81-43f0-8712-abf6faaeff6d}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{c01b8f9d-7331-47f2-baa4-92f10753841b}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{710b8a5f-2ec2-445c-a2ab-d29af50b3d17}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{436e72af-3f81-43f0-8712-abf6faaeff6d}">
+		<relationship name="effects">
+			<destination>{51e16369-93e8-4a30-a744-20d3aef627a2}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{c01b8f9d-7331-47f2-baa4-92f10753841b}" />
+	<object class="MixerBusFader" id="{51e16369-93e8-4a30-a744-20d3aef627a2}" />
+</objects>

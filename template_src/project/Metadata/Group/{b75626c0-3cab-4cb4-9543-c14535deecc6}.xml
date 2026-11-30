@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="MixerGroup" id="{b75626c0-3cab-4cb4-9543-c14535deecc6}">
+		<property name="color">
+			<value>Cyan</value>
+		</property>
+		<property name="volume">
+			<value>-6</value>
+		</property>
+		<property name="name">
+			<value>VO</value>
+		</property>
+		<relationship name="masters">
+			<destination>{9d808e4b-5be8-4f58-8c85-3405f6b5dcf4}</destination>
+		</relationship>
+		<relationship name="effectChain">
+			<destination>{b761cf93-6193-4a65-af29-2bbad65d6597}</destination>
+		</relationship>
+		<relationship name="panner">
+			<destination>{f554b5dc-53f5-4a2a-a2d1-1e866fa42910}</destination>
+		</relationship>
+		<relationship name="output">
+			<destination>{89e68b53-af44-49e2-8836-df537447145e}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusEffectChain" id="{b761cf93-6193-4a65-af29-2bbad65d6597}">
+		<relationship name="effects">
+			<destination>{9e8de54f-e1d5-4f5a-a60e-0ec08c2345a1}</destination>
+			<destination>{f217e5b6-fe64-4a8b-9c9e-823cbe0ec866}</destination>
+			<destination>{b714e055-cd01-49e2-bd67-a7e87722b52e}</destination>
+		</relationship>
+	</object>
+	<object class="MixerBusPanner" id="{f554b5dc-53f5-4a2a-a2d1-1e866fa42910}" />
+	<object class="MixerBusFader" id="{9e8de54f-e1d5-4f5a-a60e-0ec08c2345a1}" />
+	<object class="CompressorEffect" id="{f217e5b6-fe64-4a8b-9c9e-823cbe0ec866}">
+		<property name="threshold">
+			<value>-11</value>
+		</property>
+		<property name="ratio">
+			<value>2.29999995</value>
+		</property>
+	</object>
+	<object class="Sidechain" id="{b714e055-cd01-49e2-bd67-a7e87722b52e}" />
+</objects>

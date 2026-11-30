@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EffectPresetFolder" id="{55ac73e8-8482-4780-ad0e-4c744a6b034a}">
+		<property name="name">
+			<value>Spatial</value>
+		</property>
+		<relationship name="folder">
+			<destination>{3f6c30e8-1f10-4822-aaee-5074cdf83500}</destination>
+		</relationship>
+	</object>
+</objects>
