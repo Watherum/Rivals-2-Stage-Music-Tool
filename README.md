@@ -10,12 +10,14 @@ This is a fan-made tool. It is not affiliated with or endorsed by the makers of 
 ## What it does
 
 - Custom music for 29 stages, in two tabs: **Competitive Stages** (19) and **Casual Stages** (10).
-- **Loop points** per track: a loop start and an optional loop end, so a song with an intro loops the way it does in a game.
+- **Loop points** per track, typed in seconds: a loop start, an optional loop end, and a loop length that fills in the
+  loop end for you, so a song with an intro loops the way it does in a game.
 - **Volume** per track, with an **Auto** button that matches the loudness of the game's own stage music.
 - **Preview** buttons to hear the start of the track and the exact loop join before you install.
 - **Compressed or uncompressed** music: compressed is about 1 MB per minute, uncompressed is the exact original sound
   at about 11.5 MB per minute.
-- **Build & Install** writes the files straight into the game, and **Uninstall** removes them again.
+- **Build & Install** writes the files straight into the game, with a progress bar that shows each step, and
+  **Uninstall** removes them again.
 
 ## Using the tool
 
@@ -23,12 +25,15 @@ This is a fan-made tool. It is not affiliated with or endorsed by the makers of 
 2. Set the **Rivals 2 install folder**: use **Detect** to find it in your Steam libraries, or **Browse** to the folder
    that contains `Rivals2`.
 3. For each stage you want, press **Choose...** and pick an audio file (wav, mp3, ogg, flac, m4a, opus and more).
-4. Set the loop points if the track needs them:
-   - Times are in seconds (`12.5`) or minutes and seconds (`1:02.5`).
-   - Empty **Loop start** loops the whole track. Empty **Loop end** means the end of the file.
+4. Set the loop points if the track needs them, in the **Loop start**, **Loop end** and **Loop length** columns:
+   - Times are typed in seconds (`12.5`). Minutes and seconds (`1:02.5`) also work.
+   - Empty **Loop start** loops from the beginning. Empty **Loop end** means the end of the file. Both empty: the whole track loops.
+   - **Loop length** is the loop end minus the loop start. Type a length and the loop end is filled in for you; type a
+     loop end and the length is filled in.
    - If the file carries `LOOPSTART` / `LOOPLENGTH` / `LOOPEND` tags, they are filled in for you.
 5. Press **Loop join** to hear the last seconds before the loop followed by the loop start, exactly as the game will play it.
-6. Close Rivals 2, then press **Build & Install**.
+6. Close Rivals 2, then press **Build & Install**. The progress bar and the line above it show what the tool is doing
+   (reading each file, compressing each track, writing the pak, copying into the game) until it reports **Installed**.
 
 To go back to the game's own music everywhere, press **Uninstall**. To change one stage, change it and press
 **Build & Install** again.
@@ -96,24 +101,6 @@ it packs. Because the default exe contains FFmpeg, ship the generated `ffmpeg no
   game's sound bank list with the new bank added.
 - `pakwriter.py` writes the Unreal pak from the `core/` files of the stages you chose.
 - `slots.json` lists the stages.
-
-## For developers
-
-Everything below is only needed to regenerate `template/` or `core/`, for example after a game update. Using the tool
-needs none of it.
-
-- **Local folders.** Copy `local_paths.example.json` to `local_paths.json` and fill in your folders (the Rivals 2 mod
-  kit, the game, the Color Swap tool used to read the game pak). `local_paths.json` is not tracked by git. Environment
-  variables such as `SMT_KIT` work too.
-- **`dev/cook_core.py`** re-cooks `core/` with the mod kit. Close the Unreal editor and the game first. It puts the kit
-  back the way it was afterwards and only marks a stage as ready when its cooked definition matches the live game.
-  It does not rebuild the sound bank list (`core/.../FMOD/PrivateIntegrationData/BankLookup`): that file has to be
-  re-cooked separately if a game update adds sound banks, and no script for it is included here yet.
-- **`template_src/`** is the FMOD Studio project the template bank is built from, with `stage_music_import.js` as the
-  headless import script (`fmodstudiocl -script ...`, then `-build`).
-- **`test/verify.py <build folder> [--lossy]`** plays every built event across its loop point with the real FMOD
-  runtime and compares it with the source audio. **`test/loudness.py`** measures loudness against the game's own music.
-- **`fmod_render.py`** renders one event of a bank to a WAV file.
 
 ## Credits
 

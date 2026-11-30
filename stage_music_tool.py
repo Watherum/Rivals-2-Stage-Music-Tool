@@ -89,24 +89,33 @@ def track_frames(pcm, t):
     return pcm[:n * 4], n, lsf
 def chosen(settings):
     return [s for s in SLOTS if (settings["tracks"].get(s["key"]) or {}).get("file")]
-def build(settings, outdir, progress=lambda m: None):
+def build(settings, outdir, progress=lambda m, f: None):
     """bank pair for the chosen stages (the other events get a short silent placeholder that nothing plays) + the pak that points
-    exactly those stages at their event: a stage without a file is left out of the pak and keeps the game's own music"""
+    exactly those stages at their event: a stage without a file is left out of the pak and keeps the game's own music.
+    progress(message, fraction done 0..1); the last step (copying into the game) is left for install, so build ends below 1"""
     tracks = {}; use = [s for s in chosen(settings) if s["key"] in READY]     # a stage whose cooked skin is not in core/ yet is skipped
+    comp = bool(settings.get("compress", True)); ENC = 3 if comp else 0       # compressing a track takes about 3x as long as reading it
+    total = len(use) * (1 + ENC) + 2.0; done = 0; names = {}
     for s in SLOTS:
         t = settings["tracks"].get(s["key"])
         if s not in use: tracks[s["guid"]] = dict(pcm=b"\0" * (RATE // 10 * 4), frames=RATE // 10, loop_start=0, volume_db=0.0); continue
-        progress("Reading %s ..." % os.path.basename(t["file"]))
+        progress("Reading %s (%d of %d) ..." % (os.path.basename(t["file"]), done + 1, len(use)), done / total)
+        names[s["guid"]] = os.path.basename(t["file"])
         try: pcm, n, ls = track_frames(decode(t["file"]), t)
         except RuntimeError as e: raise RuntimeError("%s: %s" % (s["stage"], e))
-        tracks[s["guid"]] = dict(pcm=pcm, frames=n, loop_start=ls, volume_db=float(t.get("volume_db", 0.0)))
-    comp = bool(settings.get("compress", True))
-    progress("Compressing and writing the music bank ..." if comp else "Writing the music bank ...")
+        tracks[s["guid"]] = dict(pcm=pcm, frames=n, loop_start=ls, volume_db=float(t.get("volume_db", 0.0))); done += 1
+    enc = [0]
+    def encoding(guid):
+        if guid in names:
+            progress("Compressing %s (%d of %d) ..." % (names[guid], enc[0] + 1, len(use)), (len(use) + enc[0] * ENC) / total); enc[0] += 1
+    if not comp: progress("Writing the music bank ...", len(use) / total)
     os.makedirs(outdir, exist_ok=True)
-    sizes = bankpatch.build(H + "template/%s.bank" % BANK, H + "template/%s.assets.bank" % BANK, outdir + "/%s.bank" % BANK, outdir + "/%s.assets.bank" % BANK, tracks, compress=comp)
+    sizes = bankpatch.build(H + "template/%s.bank" % BANK, H + "template/%s.assets.bank" % BANK, outdir + "/%s.bank" % BANK, outdir + "/%s.assets.bank" % BANK, tracks, compress=comp, progress=encoding)
+    progress("Writing the music pak ...", (total - 2) / total)
     rel = ["FMOD/PrivateIntegrationData/BankLookup"] + [x for s in use for x in ("Maps/GameplayLevels/" + s["skin"], "StageMusic/mus_stage_" + s["key"])]
     files = {"Rivals2/Content/" + r + e: open(CORE + r + e, "rb").read() for r in rel for e in (".uasset", ".uexp")}
     pakwriter.write_pak(outdir + "/" + PAK, files)
+    progress("Built.", (total - 1) / total)
     return sizes, [s["stage"] for s in use]
 def install(settings, builddir):
     fm, mods = game_dirs(settings["install_dir"])
@@ -149,9 +158,9 @@ def main():
     book = ttk.Notebook(root); book.pack(fill="both", expand=True, padx=8); grids = {}
     for tab, title in TABS:
         grid = grids[tab] = ttk.Frame(book, padding=(6, 6)); book.add(grid, text="  %s  " % title)
-        for c, (h, w) in enumerate([("Stage", 0), ("Music file", 1), ("", 0), ("", 0), ("Loop start", 0), ("Loop end", 0), ("Volume", 0), ("", 0), ("", 0), ("Preview", 0), ("", 0)]):
+        for c, (h, w) in enumerate([("Stage", 0), ("Music file", 1), ("", 0), ("", 0), ("Loop start (seconds)", 0), ("Loop end (seconds)", 0), ("Loop length (seconds)", 0), ("Volume", 0), ("", 0), ("", 0), ("Preview", 0), ("", 0)]):
             ttk.Label(grid, text=h, font=("Segoe UI", 9, "bold")).grid(row=0, column=c, sticky="w", **pad); grid.columnconfigure(c, weight=w)
-    status = tk.StringVar(value="Choose a file for the stages you want. A stage without a file keeps the game's own music. Loop times are in seconds (or m:ss.xxx); empty loop start = loop the whole track, empty loop end = end of the file.")
+    status = tk.StringVar(value="Choose a file for the stages you want. A stage without a file keeps the game's own music. Loop start and loop end are typed in SECONDS, for example 12.5 (m:ss.xxx such as 1:02.5 also works); empty loop start = loop from the beginning, empty loop end = end of the file (both empty = the whole track loops). Loop length = loop end minus loop start: type it and the loop end is filled in for you.")
     def pcm_of(path):
         k = (path, os.path.getmtime(path))
         if k not in cache: cache.clear(); cache[k] = decode(path)
@@ -207,18 +216,33 @@ def main():
     count = {}
     for s in SLOTS:
         grid = grids[s["tab"]]; i = count[s["tab"]] = count.get(s["tab"], 0) + 1
-        k = s["key"]; r = rows[k] = dict(slot=s, file=None, name=tk.StringVar(), ls=tk.StringVar(), le=tk.StringVar(), vol=tk.DoubleVar(value=0.0), db=tk.StringVar())
+        k = s["key"]; r = rows[k] = dict(slot=s, file=None, name=tk.StringVar(), ls=tk.StringVar(), le=tk.StringVar(), ll=tk.StringVar(), busy=[False], vol=tk.DoubleVar(value=0.0), db=tk.StringVar())
         ttk.Label(grid, text=s["stage"] + ("" if k in READY else "   (not available yet)")).grid(row=i, column=0, sticky="w", **pad)
         ttk.Label(grid, textvariable=r["name"], foreground="#333", width=34).grid(row=i, column=1, sticky="we", **pad)
         ttk.Button(grid, text="Choose...", width=9, command=lambda k=k: pick(k)).grid(row=i, column=2, **pad)
         ttk.Button(grid, text="Clear", width=6, command=lambda k=k: set_file(k, None)).grid(row=i, column=3, **pad)
         ttk.Entry(grid, textvariable=r["ls"], width=11).grid(row=i, column=4, **pad); ttk.Entry(grid, textvariable=r["le"], width=11).grid(row=i, column=5, **pad)
-        ttk.Scale(grid, from_=VOL_MIN, to=VOL_MAX, variable=r["vol"], length=170).grid(row=i, column=6, **pad)
-        ttk.Label(grid, textvariable=r["db"], width=8).grid(row=i, column=7, sticky="w", **pad)
+        ttk.Entry(grid, textvariable=r["ll"], width=11).grid(row=i, column=6, **pad)
+        def sync(src, r=r):              # loop length <-> loop end; the loop end is what gets saved
+            if r["busy"][0]: return
+            r["busy"][0] = True
+            try:
+                ls = parse_time(r["ls"].get()) or 0.0
+                if src == "ll":
+                    ll = parse_time(r["ll"].get())
+                    if ll: r["le"].set(fmt_time(round(ls + ll, 6)))
+                else:
+                    le = parse_time(r["le"].get())
+                    r["ll"].set(fmt_time(round(le - ls, 6)) if le is not None and le > ls else "")
+            except ValueError: pass      # half-typed number
+            finally: r["busy"][0] = False
+        for v in ("ls", "le", "ll"): r[v].trace_add("write", lambda *a, v=v, sync=sync: sync(v))
+        ttk.Scale(grid, from_=VOL_MIN, to=VOL_MAX, variable=r["vol"], length=170).grid(row=i, column=7, **pad)
+        ttk.Label(grid, textvariable=r["db"], width=8).grid(row=i, column=8, sticky="w", **pad)
         r["vol"].trace_add("write", lambda *a, r=r: r["db"].set("%+.1f dB" % r["vol"].get()))
-        ttk.Button(grid, text="Auto", width=5, command=lambda k=k: auto(k)).grid(row=i, column=8, **pad)
-        ttk.Button(grid, text="Loop join", width=9, command=lambda k=k: play(k, "loop")).grid(row=i, column=9, **pad)
-        ttk.Button(grid, text="Start", width=6, command=lambda k=k: play(k, "start")).grid(row=i, column=10, **pad)
+        ttk.Button(grid, text="Auto", width=5, command=lambda k=k: auto(k)).grid(row=i, column=9, **pad)
+        ttk.Button(grid, text="Loop join", width=9, command=lambda k=k: play(k, "loop")).grid(row=i, column=10, **pad)
+        ttk.Button(grid, text="Start", width=6, command=lambda k=k: play(k, "start")).grid(row=i, column=11, **pad)
         t = S["tracks"].get(k)
         set_file(k, t["file"] if t and t.get("file") and os.path.exists(t["file"]) else None, fresh=False)
         if r["file"]: r["ls"].set(fmt_time(t.get("loop_start"))); r["le"].set(fmt_time(t.get("loop_end"))); r["vol"].set(float(t.get("volume_db", 0.0)))
@@ -226,6 +250,9 @@ def main():
     bot = ttk.Frame(root, padding=8); bot.pack(fill="x")
     ttk.Label(bot, text="Volume: 0 dB = the file as it is; Auto matches the loudness of the game's own stage music. The game's music slider still applies on top.", foreground="#555").pack(anchor="w")
     ttk.Label(bot, textvariable=status, wraplength=1150, justify="left").pack(anchor="w", pady=(4, 6))
+    prog = ttk.Progressbar(bot, mode="determinate", maximum=1000); prog.pack(fill="x", pady=(0, 6))
+    def show(m, f):                      # called from the build thread
+        root.after(0, lambda: (status.set("%s  (%d%%)" % (m, round(f * 100))), prog.config(value=f * 1000)))
     bar = ttk.Frame(bot); bar.pack(fill="x")
     comp = tk.BooleanVar(value=bool(S.get("compress", True)))
     ttk.Checkbutton(bar, text="Compress the music (about 1 MB per minute instead of 11.5 MB; uncompressed = the exact original sound)", variable=comp).pack(side="left")
@@ -236,16 +263,17 @@ def main():
         try: save()
         except ValueError as e: messagebox.showerror("Stage Music Tool", str(e)); return
         if not os.path.isdir(game_dirs(S["install_dir"])[0]): messagebox.showerror("Stage Music Tool", "Set the Rivals 2 install folder first (the folder that contains Rivals2)."); return
-        go.state(["disabled"]); snap = json.loads(json.dumps(S))
+        go.state(["disabled"]); snap = json.loads(json.dumps(S)); prog.config(value=0); status.set("Starting ...")
         def work():
+            end = 0
             try:
-                (b, a), used = build(snap, DATA + "build", lambda m: root.after(0, status.set, m))
-                root.after(0, status.set, "Installing ..."); install(snap, DATA + "build")
+                (b, a), used = build(snap, DATA + "build", show)
+                show("Copying the music into the game folder ...", 0.97); install(snap, DATA + "build"); end = 1000
                 msg = "Installed (%.0f MB). Custom music on %d stage%s: %s. Every other stage plays the game's own music." % (a / 1e6, len(used), "" if len(used) == 1 else "s", ", ".join(used) or "none")
                 skipped = [s["stage"] for s in chosen(snap) if s["key"] not in READY]
                 if skipped: msg += "  Skipped (not available yet): " + ", ".join(skipped) + "."
             except Exception as e: msg = "FAILED: %s" % e; root.after(0, messagebox.showerror, "Stage Music Tool", str(e))
-            root.after(0, status.set, msg); root.after(0, lambda: go.state(["!disabled"]))
+            root.after(0, lambda: (status.set(msg), prog.config(value=end), go.state(["!disabled"])))
         threading.Thread(target=work, daemon=True).start()
     go.config(command=run_build)
     def run_uninstall():
@@ -274,5 +302,5 @@ if __name__ == "__main__":
         out = sys.argv[sys.argv.index("--build") + 1]; st = load_settings()
         if "--pcm" in sys.argv: st["compress"] = False
         if "--vorbis" in sys.argv: st["compress"] = True
-        print(build(st, out, print))
+        print(build(st, out, lambda m, f: print("%3d%%  %s" % (round(f * 100), m))))
     else: main()

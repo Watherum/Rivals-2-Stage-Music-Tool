@@ -86,12 +86,13 @@ def vorbis_sample(pcm, frames):
     a = array.array('h'); a.frombytes(pcm[:frames * 4]); peak = max(max(a), -min(a)) / 32768.0 if frames else 0.0
     vd = struct.pack('<II', crc, len(seek) * 4) + struct.pack('<%dI' % len(seek), *seek)
     return bytes(data), [(11, vd), (13, struct.pack('<f', min(peak, 1.0)))]
-def fsb5_vorbis(template_fsb, samples):
+def fsb5_vorbis(template_fsb, samples, progress=None):
     ver, ns, shs, nts, ds, mode = struct.unpack_from('<6I', template_fsb, 4)
     assert ns == len(samples)
     names = template_fsb[60 + shs:60 + shs + nts]
     hdr = b''; data = bytearray()
-    for pcm, n in samples:
+    for i, (pcm, n) in enumerate(samples):
+        if progress: progress(i)
         d, cks = vorbis_sample(pcm, n)
         hdr += struct.pack('<Q', 1 | (9 << 1) | (1 << 5) | ((len(data) // 32) << 7) | (n << 34))
         for i, (ty, c) in enumerate(cks): hdr += struct.pack('<I', (i < len(cks) - 1) | (len(c) << 1) | (ty << 25)) + c
@@ -99,8 +100,9 @@ def fsb5_vorbis(template_fsb, samples):
     names = names.rstrip(b'\0') + b'\0'; names += b'\0' * (-(60 + len(hdr) + len(names)) % 32)
     head = b'FSB5' + struct.pack('<6I', ver, ns, len(hdr), len(names), len(data), 15) + template_fsb[28:36] + b'\0' * 24   # mode 15 = Vorbis
     return head + hdr + names + bytes(data)
-def build(tpl_bank, tpl_assets, out_bank, out_assets, tracks, compress=False):
-    """tracks = {event guid string: dict(pcm=bytes, frames=int, loop_start=frame or None, volume_db=float)}; every template event needs one"""
+def build(tpl_bank, tpl_assets, out_bank, out_assets, tracks, compress=False, progress=None):
+    """tracks = {event guid string: dict(pcm=bytes, frames=int, loop_start=frame or None, volume_db=float)}; every template event needs one.
+    progress(event guid string) is called before each track is compressed (compress=True only)"""
     b = bytearray(open(tpl_bank, 'rb').read()); a = open(tpl_assets, 'rb').read()
     inst2wav = {bytes(b[o:o + 16]): bytes(b[o + 16:o + 32]) for o, s in chunks(b, b'WAIB')}
     tl2wav = {}
@@ -111,7 +113,7 @@ def build(tpl_bank, tpl_assets, out_bank, out_assets, tracks, compress=False):
     tln = {bytes(b[o:o + 16]): o for o, s in chunks(b, b'TLNB')}
     trn = {bytes(b[o + 16:o + 32]): o for o, s in chunks(b, b'TRNB')}
     mbs = {bytes(b[o:o + 16]): o + s + (s & 1) for o, s in chunks(b, b'MBSB')}
-    samples = [None] * len(wavidx); seen = 0
+    samples = [None] * len(wavidx); guids = [None] * len(wavidx); seen = 0
     for o, s in chunks(b, b'EVTB'):
         g = str(uuid.UUID(bytes_le=bytes(b[o:o + 16]))); t = tracks["{%s}" % g]; n = t["frames"]; ls = t.get("loop_start")
         tl = bytes(b[o + 32:o + 48]); to = tln[tl]
@@ -122,10 +124,10 @@ def build(tpl_bank, tpl_assets, out_bank, out_assets, tracks, compress=False):
         ro = trn[bytes(b[to + 52:to + 68])]; struct.pack_into('<II', b, ro + 32, n, n)
         mo = mbs[bytes(b[o + 64:o + 80])]; assert b[mo:mo + 4] == b'BUS '
         struct.pack_into('<f', b, mo + 8 + 14, float(t.get("volume_db", 0.0)))
-        samples[wavidx[tl2wav[tl]]] = (t["pcm"], n); seen += 1
+        samples[wavidx[tl2wav[tl]]] = (t["pcm"], n); guids[wavidx[tl2wav[tl]]] = "{%s}" % g; seen += 1
     assert seen == len(samples) and all(samples)
     so = a.find(b'SND '); fo = a.find(b'FSB5', so); assert fo % 32 == 0
-    fsb = (fsb5_vorbis if compress else fsb5_pcm16)(a[fo:], samples)        # only the header + name table of the template FSB are read
+    fsb = fsb5_vorbis(a[fo:], samples, (lambda i: progress(guids[i])) if progress else None) if compress else fsb5_pcm16(a[fo:], samples)        # only the header + name table of the template FSB are read
     a2 = bytearray(a[:fo] + fsb)
     struct.pack_into('<I', a2, so + 4, len(a2) - so - 8); struct.pack_into('<I', a2, 4, len(a2) - 8)
     ho = a2.find(b'SNDH'); assert struct.unpack_from('<I', a2, ho + 12)[0] == fo
