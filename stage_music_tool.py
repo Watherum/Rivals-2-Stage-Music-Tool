@@ -2,7 +2,7 @@
 No FMOD Studio needed: bankpatch.py writes the bank from template/. Needs ffmpeg on PATH (decoding, loudness).
    python stage_music_tool.py            the window
    python stage_music_tool.py --build <dir>   build from settings.json into <dir> without the window (for checks)"""
-import json, os, re, subprocess, sys, threading, shutil, struct, tempfile, wave
+import hashlib, json, os, re, subprocess, sys, threading, shutil, struct, tempfile, wave, zlib
 FROZEN = getattr(sys, "frozen", False)            # packaged exe (build_exe.py): files live inside the exe, settings in %APPDATA%
 H = (sys._MEIPASS if FROZEN else os.path.dirname(os.path.abspath(__file__))).replace("\\", "/") + "/"
 DATA = (os.path.join(os.environ.get("APPDATA") or os.path.expanduser("~"), "Rivals 2 Stage Music Tool").replace("\\", "/") + "/") if FROZEN else H
@@ -48,12 +48,73 @@ def find_install():
 def game_dirs(install):
     c = install.rstrip("/\\") + "/Rivals2/Content"
     return c + "/FMOD/Desktop", c + "/Paks/Mods"
+_REV = bytes(int("{:08b}".format(i)[::-1], 2) for i in range(256))
+def ogg_crc(b):
+    """Ogg's checksum (CRC-32 without bit reflection, start 0), computed with zlib's reflected one on bit-reversed bytes"""
+    return int("{:032b}".format(zlib.crc32(b.translate(_REV), 0xFFFFFFFF) ^ 0xFFFFFFFF)[::-1], 2)
+def nus3_to_ogg(path):
+    """.nus3audio (Smash Ultimate music: Switch Opus inside a NUS3 wrapper) -> path of an Ogg Opus copy that ffmpeg reads.
+    The Opus packets are copied as they are (no re-encode); the file's loop points go in as LOOPSTART / LOOPEND tags.
+    A file with several tracks gives its first one."""
+    st = os.stat(path); out = os.path.join(tempfile.gettempdir(), "stage_music_nus3")
+    out = os.path.join(out, hashlib.md5(("%s|%s|%s" % (os.path.abspath(path), st.st_mtime_ns, st.st_size)).encode()).hexdigest() + ".ogg")
+    if os.path.isfile(out): return out
+    d = open(path, "rb").read(); bad = RuntimeError("This nus3audio file could not be read (only Opus music, as Smash Ultimate uses for its songs, is supported).")
+    if d[:4] != b"NUS3" or d[8:16] != b"AUDIINDX": raise bad
+    o = 16 + 8 + struct.unpack_from("<I", d, 16)[0]; a = None
+    while o + 8 <= len(d) and a is None:                       # sections: TNID NMOF ADOF (offset + size of each track) TNNM JUNK PACK
+        tag, sz = d[o:o + 4], struct.unpack_from("<I", d, o + 4)[0]
+        if tag == b"ADOF" and sz >= 8: a = struct.unpack_from("<I", d, o + 8)[0]
+        o += 8 + sz
+    try:
+        if a is None or d[a:a + 4] != b"OPUS": raise bad
+        samples, ch, rate, ls, le = struct.unpack_from(">5i", d, a + 8)           # big-endian track header
+        h = a + struct.unpack_from(">I", d, a + 0x20)[0]                             # Switch Opus header (little-endian)
+        if struct.unpack_from("<I", d, h)[0] != 0x80000001 or not 1 <= ch <= 2 or rate <= 0: raise bad
+        skip = struct.unpack_from("<H", d, h + 0x1C)[0]; p = h + struct.unpack_from("<I", d, h + 0x10)[0]
+        if struct.unpack_from("<I", d, p)[0] != 0x80000004: raise bad
+        end = min(len(d), p + 8 + struct.unpack_from("<I", d, p + 4)[0]); p += 8; pk = []
+        while p + 8 <= end:                                                          # each packet: size (big-endian), 4 bytes of encoder state, data
+            n = struct.unpack_from(">I", d, p)[0]
+            if not n or p + 8 + n > end: break
+            pk.append(d[p + 8:p + 8 + n]); p += 8 + n
+    except struct.error: raise bad
+    if not pk: raise bad
+    def dur(b):                                                                      # samples (at 48 kHz) in one Opus packet, from its first byte
+        c = b[0] >> 3; f = (480, 960, 1920, 2880)[c & 3] if c < 12 else (480, 960)[c & 1] if c < 16 else (120, 240, 480, 960)[c & 3]
+        return f * ((1, 2, 2)[b[0] & 3] if b[0] & 3 < 3 else (b[1] & 63 if len(b) > 1 else 0))
+    k = RATE / rate; total = skip + round(samples * k) if samples > 0 else None
+    tags = ["LOOPSTART=%d" % round(ls * k), "LOOPEND=%d" % round(le * k)] if 0 <= ls < le else []
+    vendor = b"Stage Music Tool"; com = b"OpusTags" + struct.pack("<I", len(vendor)) + vendor + struct.pack("<I", len(tags))
+    for t in tags: com += struct.pack("<I", len(t)) + t.encode()
+    pages = [([b"OpusHead" + struct.pack("<BBHIhB", 1, ch, skip, rate, 0, 0)], 0), ([com], 0)]; cur = []; segs = 0; pos = 0
+    for b in pk:
+        s = len(b) // 255 + 1
+        if cur and (segs + s > 255 or len(cur) >= 50): pages.append((cur, pos)); cur = []; segs = 0
+        cur.append(b); segs += s; pos += dur(b)
+    pages.append((cur, min(pos, total) if total else pos)); buf = bytearray()
+    for i, (ps, gran) in enumerate(pages):
+        lace = b"".join(b"\xff" * (len(b) // 255) + bytes([len(b) % 255]) for b in ps)
+        pg = bytearray(b"OggS" + struct.pack("<BBqIIIB", 0, 2 if i == 0 else 4 if i == len(pages) - 1 else 0, gran, 0x52325354, i, 0, len(lace)) + lace + b"".join(ps))
+        pg[22:26] = struct.pack("<I", ogg_crc(bytes(pg))); buf += pg
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out + ".tmp", "wb") as f: f.write(buf)
+    os.replace(out + ".tmp", out)
+    return out
+def readable(path):
+    """the file ffmpeg should open for this music file"""
+    return nus3_to_ogg(path) if path.lower().endswith(".nus3audio") else path
 def decode(path):
     """whole file -> 48 kHz stereo s16 bytes"""
-    r = ff(["-hide_banner", "-loglevel", "error", "-i", path, "-vn", "-ac", "2", "-ar", str(RATE), "-f", "s16le", "-"])
+    src = readable(path)
+    r = ff(["-hide_banner", "-loglevel", "error", "-i", src, "-vn", "-ac", "2", "-ar", str(RATE), "-f", "s16le", "-"])
     if r.returncode or not r.stdout: raise RuntimeError("Could not read this audio file:\n" + r.stderr.decode(errors="replace")[-400:])
+    if src != path:                       # nus3audio: cut to the exact length its header gives (ffmpeg does not always drop the padding of the last packet)
+        d = open(src, "rb").read(); n = struct.unpack_from("<q", d, d.rfind(b"OggS") + 6)[0] - struct.unpack_from("<H", d, 38)[0]
+        if n > 0: return r.stdout[:n * 4]
     return r.stdout
 def loudness(path):
+    path = readable(path)
     r = ff(["-hide_banner", "-nostats", "-i", path, "-vn", "-af", "ebur128", "-f", "null", "-"], text=True, errors="replace").stderr
     m = re.findall(r"I:\s+(-?[\d.]+) LUFS", r)
     return float(m[-1]) if m else None
@@ -63,6 +124,7 @@ def auto_volume(path):
 def loop_tags(path):
     """LOOPSTART / LOOPLENGTH / LOOPEND tags (samples at the file's rate), as game rips often carry -> (start s, end s) or None"""
     try:
+        path = readable(path)
         r = ff(["-hide_banner", "-i", path], text=True, errors="replace").stderr      # ffmpeg's own description of the file
         m = re.search(r"Audio:.*?(\d+) Hz", r); rate = int(m.group(1)) if m else None
         tags = {k.upper(): int(v) for k, v in re.findall(r"(?im)^\s*(LOOPSTART|LOOPEND|LOOPLENGTH)\s*:\s*(\d+)\s*$", r)}
@@ -141,6 +203,8 @@ def main():
     for k in list(S["tracks"]):           # tracks of an older layout whose stage no longer exists
         if k not in {s["key"] for s in SLOTS}: del S["tracks"][k]
     root.title("Rivals 2 Stage Music Tool Powered by Watherum"); root.minsize(1180, 780)
+    try: root.iconbitmap(default=H + "icon.ico")      # window and taskbar icon, also for the dialogs
+    except Exception: pass
     try: ttk.Style().theme_use("vista")
     except Exception: pass
     pad = dict(padx=4, pady=2); rows = {}; cache = {}; prev = os.path.join(tempfile.gettempdir(), "stage_music_preview.wav")
@@ -191,7 +255,7 @@ def main():
     def pick(key):
         cur = rows[key]["file"]
         p = filedialog.askopenfilename(title="Music for " + rows[key]["slot"]["stage"], initialdir=os.path.dirname(cur) if cur else None,
-                                       filetypes=[("Audio", "*.wav *.mp3 *.ogg *.flac *.m4a *.opus *.aac *.wma *.brstm *.aiff"), ("All files", "*.*")])
+                                       filetypes=[("Audio", "*.wav *.mp3 *.ogg *.flac *.m4a *.opus *.aac *.wma *.brstm *.aiff *.nus3audio"), ("All files", "*.*")])
         if p:
             try: set_file(key, p)
             except Exception as e: messagebox.showerror("Stage Music Tool", str(e))

@@ -5,11 +5,12 @@ Inside the exe: the program, slots.json, template/ (empty music bank) and core/ 
 so a fresh install has no music chosen and no game folder set. The exe keeps its settings in %APPDATA%/Rivals 2 Stage Music Tool."""
 import os, sys, shutil, subprocess, json
 H = os.path.dirname(os.path.abspath(__file__)); NAME = "Rivals 2 Stage Music Tool"
+PUBLISHER = "Watherum"; VERSION = (1, 0, 0, 0)                  # shown in the exe's Properties > Details
 WORK = os.path.join(H, "build_exe_work"); DIST = os.path.join(H, "dist")
 os.chdir(H)
 
 # only these go in; anything with audio or personal paths stays out
-DATA = ["slots.json", "template", "core"]
+DATA = ["slots.json", "icon.ico", "template", "core"]
 AUDIO = (".wav", ".mp3", ".ogg", ".flac", ".m4a", ".opus", ".fsb")
 size = 0
 for d in DATA:
@@ -24,8 +25,15 @@ try: import PyInstaller
 except ImportError: subprocess.check_call([sys.executable, "-m", "pip", "install", "pyinstaller"])
 
 shutil.rmtree(WORK, ignore_errors=True); os.makedirs(WORK)
+# Windows version resource: company (publisher), product name, version
+vs = ".".join(map(str, VERSION)); strings = {"CompanyName": PUBLISHER, "FileDescription": NAME, "FileVersion": vs, "InternalName": NAME,
+    "LegalCopyright": "(c) " + PUBLISHER, "OriginalFilename": NAME + ".exe", "ProductName": NAME, "ProductVersion": vs}
+open(os.path.join(WORK, "version.txt"), "w", encoding="utf-8").write(
+    "VSVersionInfo(ffi=FixedFileInfo(filevers=%r, prodvers=%r, mask=0x3f, flags=0x0, OS=0x40004, fileType=0x1, subtype=0x0, date=(0, 0)),\n"
+    "  kids=[StringFileInfo([StringTable('040904B0', [%s])]), VarFileInfo([VarStruct('Translation', [1033, 1200])])])\n"
+    % (VERSION, VERSION, ", ".join("StringStruct(%r, %r)" % kv for kv in strings.items())))
 args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed", "--noupx", "--name", NAME,
-        "--distpath", DIST, "--workpath", os.path.join(WORK, "work"), "--specpath", WORK,
+        "--distpath", DIST, "--workpath", os.path.join(WORK, "work"), "--specpath", WORK, "--icon", os.path.join(H, "icon.ico"), "--version-file", os.path.join(WORK, "version.txt"),
         "--hidden-import", "bankpatch", "--hidden-import", "pakwriter", "--paths", H]
 for d in DATA: args += ["--add-data", os.path.join(H, d) + os.pathsep + ("." if os.path.isfile(d) else d)]
 if "--no-ffmpeg" not in sys.argv:

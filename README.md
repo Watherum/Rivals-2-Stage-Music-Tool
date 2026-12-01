@@ -24,7 +24,7 @@ This is a fan-made tool. It is not affiliated with or endorsed by the makers of 
 1. Start `Rivals 2 Stage Music Tool.exe` (from the Releases page of this repository), or run it from source (see below).
 2. Set the **Rivals 2 install folder**: use **Detect** to find it in your Steam libraries, or **Browse** to the folder
    that contains `Rivals2`.
-3. For each stage you want, press **Choose...** and pick an audio file (wav, mp3, ogg, flac, m4a, opus and more).
+3. For each stage you want, press **Choose...** and pick an audio file (wav, mp3, ogg, flac, m4a, opus, Smash Ultimate nus3audio and more).
 4. Set the loop points if the track needs them, in the **Loop start**, **Loop end** and **Loop length** columns:
    - Times are typed in seconds (`12.5`). Minutes and seconds (`1:02.5`) also work.
    - Empty **Loop start** loops from the beginning. Empty **Loop end** means the end of the file. Both empty: the whole track loops.
