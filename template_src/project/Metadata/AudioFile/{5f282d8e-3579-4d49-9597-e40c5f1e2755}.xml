@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{5f282d8e-3579-4d49-9597-e40c5f1e2755}">
+		<property name="assetPath">
+			<value>StageMusic/mus_stage_volcanicthroneroom.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{06775127-d7dc-401a-953a-74b1f646b8c2}</destination>
+		</relationship>
+	</object>
+</objects>

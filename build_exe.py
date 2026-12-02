@@ -3,10 +3,12 @@
    python build_exe.py --no-ffmpeg   small exe; the user needs ffmpeg.exe next to it or installed
 Inside the exe: the program, slots.json, template/ (empty music bank) and core/ (cooked game files). NOT inside: settings.json,
 so a fresh install has no music chosen and no game folder set. The exe keeps its settings in %APPDATA%/Rivals 2 Stage Music Tool."""
-import os, sys, shutil, subprocess, json
+import os, sys, shutil, subprocess, json, re
 H = os.path.dirname(os.path.abspath(__file__)); NAME = "Rivals 2 Stage Music Tool"
-PUBLISHER = "Watherum"; VERSION = (1, 0, 0, 0)                  # shown in the exe's Properties > Details
-WORK = os.path.join(H, "build_exe_work"); DIST = os.path.join(H, "dist")
+# the version is set in ONE place, stage_music_tool.py (VERSION = "1.2.3"): the update check compares it with the newest release's tag
+VTXT = re.search(r'^VERSION = "(\d+(?:\.\d+){0,3})"', open(os.path.join(H, "stage_music_tool.py")).read(), re.M).group(1)
+PUBLISHER = "Watherum"; VERSION = tuple((list(map(int, VTXT.split("."))) + [0, 0, 0])[:4])      # shown in the exe's Properties > Details
+WORK = os.path.join(H, "build_exe_work"); DIST = os.path.join(H, os.environ.get("SMT_DIST", "dist"))      # SMT_DIST = another output folder (when the exe in dist/ is open)
 os.chdir(H)
 
 # only these go in; anything with audio or personal paths stays out
@@ -48,4 +50,5 @@ if "--no-ffmpeg" not in sys.argv:
         "Build: " + subprocess.run([ff, "-version"], capture_output=True, text=True).stdout.splitlines()[0] + "\n\n" + lic)
 subprocess.check_call(args + [os.path.join(H, "stage_music_tool.py")])
 exe = os.path.join(DIST, NAME + ".exe")
-print("\nDONE  %s  (%.0f MB)" % (exe, os.path.getsize(exe) / 1e6))
+print("\nDONE  %s  version %s  (%.0f MB)" % (exe, VTXT, os.path.getsize(exe) / 1e6))
+print("To publish it as an update: GitHub > Releases > new release with the tag v%s, attach this exe." % VTXT)

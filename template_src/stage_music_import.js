@@ -1,7 +1,7 @@
 // Headless FMOD Studio script: fmodstudiocl -script template_src/stage_music_import.js template_src/project/rivals2.fspro
-// Reads project/manifest.json = [{bank, event, wav (relative to Assets/), seconds, loopStart (s, or null), volumeDb}]
+// Reads project/manifest.json = [{bank, event, wav (relative to Assets/), seconds, loopStart (s, or null), volumeDb, bus (optional)}]
 // For each entry: one 2D looping music event on bus:/Music/Gameplay/Stage (the game's own stage-music bus, same GUID),
-// in its own NON-master bank, so the bank can sit next to the game's banks in Content/FMOD/Desktop.
+// (or on the entry's own "bus" GUID: the main menu music goes to bus:/Music/Menu like the game's), in its own NON-master bank, so the bank can sit next to the game's banks in Content/FMOD/Desktop.
 function L(m) { studio.system.print("[stagemusic] " + m); }
 var STAGE_BUS = "{a96a7ac7-dce8-444f-8fd9-1cbbc852e044}";
 var dir = studio.project.filePath.substring(0, studio.project.filePath.lastIndexOf("/"));
@@ -57,7 +57,9 @@ man.forEach(function (m) {
         if (!mk.length && m.loopStart !== null && m.loopStart !== undefined) throw new Error("no loop region found on " + m.event);
         L("refreshed " + m.event + " sound len=" + snd2.length + " loop=" + (mk.length ? mk[0].position + "+" + mk[0].length : "none"));
     }
-    ev.mixerInput.output = bus;
+    var out = m.bus ? studio.project.lookup(m.bus) : bus;
+    if (!out) throw new Error("bus missing " + m.bus);
+    ev.mixerInput.output = out;
     ev.mixer.masterBus.volume = m.volumeDb || 0;
     var bank = bankNamed(m.bank), has = false;
     ev.relationships.banks.destinations.forEach(function (b) { if (b === bank) has = true; });

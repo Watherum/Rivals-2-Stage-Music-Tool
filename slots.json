@@ -196,10 +196,26 @@
   "tab": "casual"
  },
  {
+  "key": "volcanicthroneroom",
+  "guid": "{a75483f8-dc29-4976-b361-0e4c42b282cb}",
+  "stage": "Volcanic Throne Room",
+  "override": "FMOD/Events/Music/Stage_Music/mus_stage_emperor",
+  "live_skin": "StageSkin_VolcanicThroneRoom",
+  "tab": "casual"
+ },
+ {
   "key": "wallrun",
   "guid": "{04d4d968-823e-4ed6-9739-4c32bea69dae}",
   "stage": "Wall Run",
   "skin": "WallRun/Skin/StageSkin_WallRun",
   "tab": "casual"
+ },
+ {
+  "key": "mainmenu",
+  "guid": "{b7fdda7a-90d9-438f-964f-47936f6d8202}",
+  "stage": "Main Menu",
+  "override": "FMOD/Events/Music/Menu_Music/mus_mainmenu",
+  "live_skin": null,
+  "tab": "menu"
  }
 ]

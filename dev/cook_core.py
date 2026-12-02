@@ -11,7 +11,7 @@ O = H + "dev/out/"; os.makedirs(O, exist_ok=True)
 def md5(f): return hashlib.md5(open(f, "rb").read()).hexdigest()[:8]
 tl = subprocess.run(["tasklist"], capture_output=True, text=True).stdout
 assert "UnrealEditor" not in tl, "close the Unreal editor first"
-slots = json.load(open(H + "slots.json"))
+slots = [s for s in json.load(open(H + "slots.json")) if "skin" in s]      # "override" slots: dev/patch_event_overrides.py, run at the end
 skins = ["Maps/GameplayLevels/" + s["skin"] for s in slots]; evs = ["StageMusic/mus_stage_" + s["key"] for s in slots]
 # Metal Refinery's kit skin is older than the live one (see the Stage Music Workshop notes)
 if W:      # without the workshop the tracked dev/renderer_fix.json is used as it is
@@ -63,3 +63,4 @@ for s, sk, e in zip(slots, skins, evs):
         ready.append(s["key"])
         for f in files: os.makedirs(os.path.dirname(H + "core/Rivals2/Content/" + f), exist_ok=True); shutil.copy2(R + f, H + "core/Rivals2/Content/" + f)
 json.dump(ready, open(H + "core/ready.json", "w")); print("ready:", len(ready), "of", len(slots))
+subprocess.run([sys.executable, H + "dev/patch_event_overrides.py"], check=True)

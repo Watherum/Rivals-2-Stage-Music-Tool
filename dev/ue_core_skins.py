@@ -8,7 +8,7 @@ def p(*a):
     L.append(" ".join(str(x) for x in a)); open(H + "dev/out/ue_core_skins.txt", "w").write("\n".join(L))
 EAL = unreal.EditorAssetLibrary; BEL = unreal.BlueprintEditorLibrary
 try:
-    slots = json.load(open(H + "slots.json")); FIX = json.load(open(H + "dev/renderer_fix.json")); made = []
+    slots = [s for s in json.load(open(H + "slots.json")) if "skin" in s]; FIX = json.load(open(H + "dev/renderer_fix.json")); made = []
     for s in slots:
         try:
             dst = "/Game/StageMusic/mus_stage_" + s["key"]

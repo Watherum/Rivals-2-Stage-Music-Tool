@@ -1,6 +1,7 @@
 # --- personal: your game folder and the music files you picked ---
 settings.json
 settings*.json
+presets/
 
 # --- music and built banks (may hold copyrighted audio) ---
 backup/
@@ -19,6 +20,7 @@ build/
 
 # --- exe packaging output (contains ffmpeg, 100+ MB) ---
 dist/
+dist_new/
 build_exe_work/
 *.spec
 
@@ -28,6 +30,7 @@ test/*
 
 # --- dev cook: raw game files from the mod kit, logs with local paths ---
 dev/cook/
+dev/cook_banklookup/
 dev/kit_skins/
 dev/out/
 

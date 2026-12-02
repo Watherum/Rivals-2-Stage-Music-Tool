@@ -230,5 +230,22 @@
   "seconds": 1.0,
   "loopStart": 0.0,
   "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_stage_volcanicthroneroom",
+  "wav": "StageMusic/mus_stage_volcanicthroneroom.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0
+ },
+ {
+  "bank": "StageMod_Music",
+  "event": "mus_menu_main",
+  "wav": "StageMusic/mus_menu_main.wav",
+  "seconds": 1.0,
+  "loopStart": 0.0,
+  "volumeDb": 0.0,
+  "bus": "{c3bbd97e-a96e-4d7d-bc99-731ab4ddac40}"
  }
 ]

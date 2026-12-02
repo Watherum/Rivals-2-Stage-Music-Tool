@@ -1,6 +1,6 @@
 # Rivals 2 Stage Music Tool
 
-Put your own music on the stages of Rivals 2. Pick an audio file for each stage you want, set where it loops and how loud
+Put your own music on the stages and the main menu of Rivals 2. Pick an audio file for each stage you want, set where it loops and how loud
 it is, and the tool builds and installs the music mod for you. Stages you leave alone keep the game's own music.
 
 No FMOD Studio, Unreal Engine or modding experience is needed.
@@ -9,13 +9,16 @@ This is a fan-made tool. It is not affiliated with or endorsed by the makers of 
 
 ## What it does
 
-- Custom music for 29 stages, in two tabs: **Competitive Stages** (19) and **Casual Stages** (10).
+- Custom music for 30 stages and the main menu, in three tabs: **Competitive Stages** (19), **Casual Stages** (11) and
+  **Menus** (Main Menu).
 - **Loop points** per track, typed in seconds: a loop start, an optional loop end, and a loop length that fills in the
   loop end for you, so a song with an intro loops the way it does in a game.
 - **Volume** per track, with an **Auto** button that matches the loudness of the game's own stage music.
-- **Preview** buttons to hear the start of the track and the exact loop join before you install.
+- **Preview** buttons to hear the whole track from its start, or just the exact loop join, before you install. The button you pressed
+  turns into **Stop preview** while it plays.
 - **Compressed or uncompressed** music: compressed is about 1 MB per minute, uncompressed is the exact original sound
   at about 11.5 MB per minute.
+- **Presets**: save a whole set of music choices under a name and switch between sets from a list.
 - **Build & Install** writes the files straight into the game, with a progress bar that shows each step, and
   **Uninstall** removes them again.
 
@@ -39,6 +42,45 @@ To go back to the game's own music everywhere, press **Uninstall**. To change on
 **Build & Install** again.
 
 Your choices are saved automatically. The exe keeps them in `%APPDATA%\Rivals 2 Stage Music Tool`.
+
+## Updates
+
+The exe looks for a newer version each time it starts, and **Check for updates** (top right, next to the version
+number) looks whenever you press it. When there is one, a window shows what is new:
+
+- **Update now** downloads the new exe, puts it in the place of the one you are running and starts it. Your settings,
+  music choices and presets are kept. The music already in the game stays as it is until you press **Build & Install**.
+- **Not now** asks again the next time the tool starts.
+- **Skip this version** stops the question at start for that version. The button still offers it.
+
+The tool only reads this repository's Releases page and only downloads from it. If the exe sits in a folder Windows
+protects, move it to a folder such as the Desktop first, because the update replaces the exe file itself.
+
+## Presets
+
+A preset is a saved set of music choices: every stage's file, loop points and volume. Use them to keep several
+soundtracks around and swap between them.
+
+- **Save as new...** saves the choices now in the window under a name you type.
+- Pick a preset in the **Music preset** list to load it. If you changed something since the loaded preset was saved,
+  the tool asks first whether to save those changes.
+- **Save preset** writes the window's choices back into the loaded preset. **Delete preset** deletes the loaded one
+  (your music files are never touched).
+- Loading a preset only fills the window. Press **Build & Install** to put that music in the game.
+
+If a preset uses music files that are no longer where they were (moved, renamed or deleted), a **Music files not
+found** window lists them. For each one you can:
+
+- **Relink...** and point at where the file is now. Its loop points and volume are kept. Other missing files that lie
+  in the same folder are found and relinked for you, and the same file is fixed in your other presets too.
+- **Remove** it, so that stage goes back to the game's own music. **Remove all not found** does this for the rest.
+
+**Continue** loads the preset with your answers and saves them into it. **Cancel** loads nothing, and **Delete this
+preset** deletes the preset instead. The same window appears when the tool starts and the choices from last time point
+at files that are gone; **Not now** leaves them for the next start.
+
+Presets are small files in the `presets` folder next to the settings (`%APPDATA%\Rivals 2 Stage Music Tool\presets`
+for the exe). They hold the locations of your music files, not the music itself.
 
 ## What gets installed
 
@@ -93,14 +135,40 @@ expects `ffmpeg.exe` next to it or on the PATH.
 The exe never contains your settings or any music: the build stops if it finds an audio file or a settings file in what
 it packs. Because the default exe contains FFmpeg, ship the generated `ffmpeg notice.txt` together with it.
 
+## Publishing an update
+
+1. Raise `VERSION` at the top of `stage_music_tool.py` (for example `"1.2.0"`). It is the only place the version is set.
+2. `python build_exe.py`.
+3. On GitHub create a release whose tag is that number (`v1.2.0`), attach `dist\Rivals 2 Stage Music Tool.exe`, and
+   write what changed in the description: the tool shows that text in its update window.
+
+Every exe with a lower version then offers the update. Only a published release counts (not a draft or a
+pre-release), the release needs an `.exe` attached, and the repository has to be public.
+
 ## How it works
 
 - `template/` holds an empty FMOD bank pair with one music event per stage. `bankpatch.py` writes your audio into a copy
   of it (PCM, or Vorbis encoded by ffmpeg) and patches each event's length, loop region and volume.
 - `core/` holds cooked game files: every stage's definition pointed at its own music event, the event assets, and the
   game's sound bank list with the new bank added.
+- The main menu, and a stage that is newer than the Rivals 2 mod kit (Volcanic Throne Room), have no stage definition to cook. For these
+  `core/` holds the game's own music event with this tool's event id written into it, which works because no other stage
+  uses that event. In `slots.json` these entries have `override` instead of `skin`. The main menu event plays on the
+  game's own menu music bus.
 - `pakwriter.py` writes the Unreal pak from the `core/` files of the stages you chose.
 - `slots.json` lists the stages.
+
+## After a game update (for developers)
+
+These steps need the Rivals 2 mod kit, FMOD Studio is not needed, and the folders are set in `local_paths.json`
+(see `local_paths.example.json`). Close the game and the Unreal editor first.
+
+1. `python dev/cook_banklookup.py` rebuilds the sound bank list. Needed whenever an update adds sound banks (a new
+   character, usually): the game only loads the banks named in the list, so an old list leaves the new sounds silent.
+   The new bank files are borrowed from the game for the run, so this does not need an updated mod kit.
+2. `python dev/cook_core.py` re-cooks the stage definitions and checks each one against the live game. Needed when an
+   update changes a stage. It ends by running `dev/patch_event_overrides.py` for the stages that are newer than the kit.
+3. `python build_exe.py` rebuilds the exe.
 
 ## Credits
 
