@@ -36,10 +36,12 @@ def shot(w, name):
     w.update(); x, y = w.winfo_rootx(), w.winfo_rooty(); os.makedirs(SHOTS, exist_ok=True)
     ImageGrab.grab((x - 8, y - 32, x + w.winfo_width() + 8, y + w.winfo_height() + 8)).save(os.path.join(SHOTS, name + ".png"))
 
-def run(script):
-    """starts the window and runs script(root) in place of the event loop"""
+def run(script, draw=True):
+    """starts the window and runs script(root) in place of the event loop. draw=False: the script gets the window before anything is
+    drawn or any timer has run (the not-found window of the start would otherwise open, and wait for an answer, before the script is there)"""
     def loop(root):
-        root.update(); script(root)
+        if draw: root.update()
+        script(root)
         root.tk.call(root.protocol("WM_DELETE_WINDOW"))          # close the window as the user would: this saves the settings
     tk.Tk.mainloop = loop; m.main()
 def pick(root, name, modal=None):
@@ -88,8 +90,8 @@ def first(root):
     # unchanged window -> Set A loads without a question
     del asked[:]; assert pick(root, "Set A") == "Set A" and not asked, asked
     assert settings()["tracks"] == preset("Set A")
-    # change something (clear a row), then pick Set B: asked to save; "no" leaves Set A as it was
-    button(root, "Clear")[[s["key"] for s in m.SLOTS if s["tab"] == m.SLOTS[0]["tab"]].index(K[1]) if m.SLOTS[0]["key"] == K[0] else 1].invoke()
+    # change something (remove a song), then pick Set B: asked to save; "no" leaves Set A as it was
+    [b for b in root.smt["rows"][K[1]]["songs"][0]["w"] if isinstance(b, ttk.Button) and b.cget("text") == "Remove"][0].invoke()
     answers["yesnocancel"] = None; assert pick(root, "Set B") == "Set A" and asked == ["yesnocancel"], asked     # cancel stays
     answers["yesnocancel"] = True; assert pick(root, "Set B") == "Set B"
     assert preset("Set A") == {K[0]: trk(A, 1.5, 20.0, -3.0)}, preset("Set A")                                   # yes saved the change first
@@ -109,16 +111,23 @@ def first(root):
     assert m.preset_names() == ["Set A", "Set B"]
     s = settings(); assert s["preset"] == "" and s["tracks"] == want, s
 
+def at_start(root, modal):
+    """waits for the not-found window that opens shortly after the tool starts, then lets modal(window) answer it"""
+    def look(tries=60):
+        win = [w for w in root.winfo_children() if isinstance(w, tk.Toplevel)]
+        if win: modal(win[0])
+        elif tries: root.after(50, look, tries - 1)
+        else: raise AssertionError("the not-found window did not open at start")
+    root.after(50, look)
+    for _ in range(40): root.update(); root.after(30)
 def start_not_now(root):
     def modal(win):
         shot(win, "4_start_not_found"); assert not button(win, "Delete this preset"); button(win, "Not now")[0].invoke()
-    root.after(100, lambda: modal([w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][0]))
-    for _ in range(30): root.update(); root.after(30)
+    at_start(root, modal)
 def start_relink(root):
     def modal(win):
         answers["file"] = A; button(win, "Relink...")[0].invoke(); button(win, "Continue")[0].invoke()
-    root.after(100, lambda: modal([w for w in root.winfo_children() if isinstance(w, tk.Toplevel)][0]))
-    for _ in range(30): root.update(); root.after(30)
+    at_start(root, modal)
 
 try:
     json.dump({"install_dir": "", "tracks": {K[0]: trk(A, 1.5, 20.0, -3.0), K[1]: trk(B)}}, open(TMP + "settings.json", "w"))
@@ -127,7 +136,7 @@ try:
     lostset = {K[0]: trk(GONE + "a.wav", 3.0, 9.0, -2.0), K[3]: trk(C)}
     json.dump({"install_dir": "", "tracks": lostset, "preset": ""}, open(TMP + "settings.json", "w"))
     os.remove(m.PRESETS + "Set A.json"); os.remove(m.PRESETS + "Set B.json")
-    run(start_not_now); assert settings()["tracks"] == lostset, settings()            # undecided: kept, asked again
-    run(start_relink); assert settings()["tracks"] == {K[0]: trk(A, 3.0, 9.0, -2.0), K[3]: trk(C)}, settings()
+    run(start_not_now, draw=False); assert settings()["tracks"] == lostset, settings()            # undecided: kept, asked again
+    run(start_relink, draw=False); assert settings()["tracks"] == {K[0]: trk(A, 3.0, 9.0, -2.0), K[3]: trk(C)}, settings()
     print("presets: ALL OK")
 finally: shutil.rmtree(TMP, ignore_errors=True)

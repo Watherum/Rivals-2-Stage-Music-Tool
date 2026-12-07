@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{2199bf92-6940-4b9c-b1c9-81a796b62f3d}">
+		<property name="assetPath">
+			<value>mus_stage_trainingdojo_04.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.02</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{06775127-d7dc-401a-953a-74b1f646b8c2}</destination>
+		</relationship>
+	</object>
+</objects>

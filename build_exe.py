@@ -1,7 +1,7 @@
 """Packs the Stage Music Tool into one exe for other users:  dist/Rivals 2 Stage Music Tool.exe
    python build_exe.py               exe with ffmpeg inside (nothing else to install)
    python build_exe.py --no-ffmpeg   small exe; the user needs ffmpeg.exe next to it or installed
-Inside the exe: the program, slots.json, template/ (empty music bank) and core/ (cooked game files). NOT inside: settings.json,
+Inside the exe: the program, slots.json, template/ (empty music bank) and core/ (cooked game files). NOT inside: settings.json and presets/,
 so a fresh install has no music chosen and no game folder set. The exe keeps its settings in %APPDATA%/Rivals 2 Stage Music Tool."""
 import os, sys, shutil, subprocess, json, re
 H = os.path.dirname(os.path.abspath(__file__)); NAME = "Rivals 2 Stage Music Tool"
@@ -18,7 +18,7 @@ size = 0
 for d in DATA:
     for r, _, fs in (os.walk(d) if os.path.isdir(d) else [(".", [], [d])]):
         for f in fs:
-            assert not f.lower().endswith(AUDIO) and f != "settings.json", "must not be shipped: " + os.path.join(r, f)
+            assert not f.lower().endswith(AUDIO) and f != "settings.json" and "presets" not in os.path.join(r, f).lower(), "must not be shipped: " + os.path.join(r, f)
             size += os.path.getsize(os.path.join(r, f))
 assert size < 5e6, "template/ + core/ are %.1f MB: the template bank should hold no music" % (size / 1e6)
 assert len(json.load(open("core/ready.json"))) == len(json.load(open("slots.json"))), "core/ does not cover every stage; run dev/cook_core.py first"
@@ -36,7 +36,7 @@ open(os.path.join(WORK, "version.txt"), "w", encoding="utf-8").write(
     % (VERSION, VERSION, ", ".join("StringStruct(%r, %r)" % kv for kv in strings.items())))
 args = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile", "--windowed", "--noupx", "--name", NAME,
         "--distpath", DIST, "--workpath", os.path.join(WORK, "work"), "--specpath", WORK, "--icon", os.path.join(H, "icon.ico"), "--version-file", os.path.join(WORK, "version.txt"),
-        "--hidden-import", "bankpatch", "--hidden-import", "pakwriter", "--paths", H]
+        "--hidden-import", "bankpatch", "--hidden-import", "pakwriter", "--hidden-import", "waveview", "--paths", H]
 for d in DATA: args += ["--add-data", os.path.join(H, d) + os.pathsep + ("." if os.path.isfile(d) else d)]
 if "--no-ffmpeg" not in sys.argv:
     ff = shutil.which("ffmpeg"); assert ff, "ffmpeg is not on PATH (or use --no-ffmpeg)"

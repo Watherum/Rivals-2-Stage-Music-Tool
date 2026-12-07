@@ -1,71 +1,74 @@
-// Headless FMOD Studio script: fmodstudiocl -script template_src/stage_music_import.js template_src/project/rivals2.fspro
-// Reads project/manifest.json = [{bank, event, wav (relative to Assets/), seconds, loopStart (s, or null), volumeDb, bus (optional)}]
-// For each entry: one 2D looping music event on bus:/Music/Gameplay/Stage (the game's own stage-music bus, same GUID),
-// (or on the entry's own "bus" GUID: the main menu music goes to bus:/Music/Menu like the game's), in its own NON-master bank, so the bank can sit next to the game's banks in Content/FMOD/Desktop.
+// Headless FMOD Studio script that builds the template project's events. Run by dev/make_template.py from the project folder:
+//     fmodstudiocl -script ../stage_music_import.js rivals2.fspro
+// Reads project/manifest.json = {bank, songs, seconds, stageBus, slots: [{event, bus (optional)}], split: {event, bus, parameter, low, high, fadeMs}}
+//   slot  = a stage or a menu. Its event holds no audio: it plays ONE of its `songs` song events, picked at random each time it starts.
+//           It is routed to bus:/Music/Gameplay/Stage (the game's own stage-music bus, same GUID) or to the slot's own "bus".
+//   song  = <slot event>_01 .. _NN: one sound on the timeline with a loop region over it. The tool writes the audio, length, loop and volume.
+//   split = one event with a game parameter: below 0.5 it plays slot `low`, from 0.5 it plays slot `high` (main menu / character select).
+// Every event is made from scratch; make_template.py then gives each one the GUID that guids.json already lists for its name, because the
+// cooked game files and the tool refer to the events by GUID. Everything goes in one NON-master bank, so it can sit next to the game's banks.
 function L(m) { studio.system.print("[stagemusic] " + m); }
-var STAGE_BUS = "{a96a7ac7-dce8-444f-8fd9-1cbbc852e044}";
 var dir = studio.project.filePath.substring(0, studio.project.filePath.lastIndexOf("/"));
 var f = studio.system.getFile(dir + "/manifest.json"); f.open(studio.system.openMode.ReadOnly);
 var man = JSON.parse(f.readText(9999999)); f.close();
-var bus = studio.project.lookup(STAGE_BUS);
-if (!bus) throw new Error("stage bus missing");
-L("stage bus = " + bus.name + " -> " + bus.output.name + " -> " + bus.output.output.name);
-
-function folder(name) {
-    var root = studio.project.workspace.masterEventFolder, it = root.items;
-    for (var i = 0; i < it.length; ++i) if (it[i].isOfExactType("EventFolder") && it[i].name === name) return it[i];
-    var n = studio.project.create("EventFolder"); n.name = name; n.folder = root; return n;
+var N = man.songs, SEC = man.seconds;
+function pad(i) { return (i < 10 ? "0" : "") + i; }
+studio.project.model.Event.findInstances().forEach(function (e) { studio.project.deleteObject(e); });
+studio.project.model.ParameterPreset.findInstances().forEach(function (p) { studio.project.deleteObject(p); });
+studio.project.model.AudioFile.findInstances().forEach(function (a) { studio.project.deleteObject(a); });
+var bank = null;
+studio.project.model.Bank.findInstances().forEach(function (b) { if (b.name === man.bank) bank = b; else if (b.name !== "Master") { L("dropping bank " + b.name); studio.project.deleteObject(b); } });
+if (!bank) { bank = studio.project.create("Bank"); bank.name = man.bank; bank.folder = studio.project.workspace.masterBankFolder; }
+bank.isMasterBank = false;
+var fld = null, root = studio.project.workspace.masterEventFolder;
+root.items.forEach(function (it) { if (it.isOfExactType("EventFolder") && it.name === "StageMusic") fld = it; });
+if (!fld) { fld = studio.project.create("EventFolder"); fld.name = "StageMusic"; fld.folder = root; }
+var ids = {};
+function make(name, busId) {
+    var ev = studio.project.create("Event"); ev.name = name; ev.folder = fld; ev.addGroupTrack("Music");
+    var out = studio.project.lookup(busId || man.stageBus); if (!out) throw new Error("bus missing " + busId);
+    ev.mixerInput.output = out; ev.mixer.masterBus.volume = 0; ev.relationships.banks.add(bank); ids[name] = ev.id; return ev;
 }
-function bankNamed(name) {
-    var b = studio.project.model.Bank.findInstances().filter(function (x) { return x.name === name; })[0];
-    if (!b) { b = studio.project.create("Bank"); b.name = name; b.folder = studio.project.workspace.masterBankFolder; }
-    b.isMasterBank = false; return b;
-}
-// this private copy has none of the workshop characters' audio: drop their events/banks so the build has no missing files
-var mine = {}; man.forEach(function (m) { mine[m.event] = true; mine[m.bank] = true; });
-// an entry with "was" = the event's earlier name: rename it (GUID kept)
-man.forEach(function (m) { if (m.was) studio.project.model.Event.findInstances().forEach(function (e) { if (e.name === m.was) { e.name = m.event; L("renamed " + m.was + " -> " + m.event); } }); });
-var wavs = {}; man.forEach(function (m) { wavs[m.wav] = true; });
-studio.project.model.Event.findInstances().forEach(function (e) { if (!mine[e.name]) studio.project.deleteObject(e); });
-studio.project.model.Bank.findInstances().forEach(function (b) { if (!mine[b.name] && b.name !== "Master") { L("dropping bank " + b.name); studio.project.deleteObject(b); } });
-var fld = folder("StageMusic");
-man.forEach(function (m) {
-    // rebuild the event from scratch each time, but keep its GUID stable (the UE event asset stores it)
-    var old = studio.project.model.Event.findInstances().filter(function (e) { return e.name === m.event; })[0];
-    var asset = null;
-    studio.project.model.AudioFile.findInstances().forEach(function (a) { if (a.assetPath === m.wav) asset = a; });
-    if (!asset) asset = studio.project.importAudioFile(dir + "/Assets/" + m.wav);
-    if (!asset) throw new Error("import failed " + m.wav);
+function song(name, busId) {
+    var ev = make(name, busId), asset = studio.project.importAudioFile(dir + "/../clips/" + name + ".wav");
+    if (!asset) throw new Error("import failed " + name);
     asset.isStreaming = false;
-    var ev = old;
-    if (!ev) {
-        ev = studio.project.create("Event"); ev.name = m.event; ev.folder = fld;
-        var tr = ev.addGroupTrack("Music");
-        var snd = tr.addSound(ev.timeline, "SingleSound", 0, m.seconds);
-        snd.audioFile = asset; snd.length = m.seconds;
-        if (m.loopStart !== null && m.loopStart !== undefined) {
-            var mt = ev.addMarkerTrack();
-            var rg = mt.addRegion(m.loopStart, m.seconds - m.loopStart, "Loop", 1);
-            L("loop region " + rg.position + " + " + rg.length + " looping=" + rg.looping);
-        }
-    }
-    if (old) {
-        // same event (GUID kept, so the UE asset and the pak stay valid) but possibly a different track: refresh length + loop region
-        var snd2 = ev.groupTracks[0].modules[0]; snd2.audioFile = asset; snd2.start = 0; snd2.length = m.seconds;
-        var mk = ev.timeline.markers;   // the LoopRegion hangs off the timeline (markerTracks[0].markers is empty)
-        if (mk.length && m.loopStart !== null && m.loopStart !== undefined) { mk[0].position = m.loopStart; mk[0].length = m.seconds - m.loopStart; }
-        if (!mk.length && m.loopStart !== null && m.loopStart !== undefined) throw new Error("no loop region found on " + m.event);
-        L("refreshed " + m.event + " sound len=" + snd2.length + " loop=" + (mk.length ? mk[0].position + "+" + mk[0].length : "none"));
-    }
-    var out = m.bus ? studio.project.lookup(m.bus) : bus;
-    if (!out) throw new Error("bus missing " + m.bus);
-    ev.mixerInput.output = out;
-    ev.mixer.masterBus.volume = m.volumeDb || 0;
-    var bank = bankNamed(m.bank), has = false;
-    ev.relationships.banks.destinations.forEach(function (b) { if (b === bank) has = true; });
-    if (!has) ev.relationships.banks.add(bank);
-    L("event " + ev.getPath() + " id=" + ev.id + " bank=" + bank.name + " len=" + asset.length + " out=" + ev.mixerInput.output.name + " 3d=" + ev.is3D());
-});
-// audio files no event uses any more (after the events were pointed at their new files)
-studio.project.model.AudioFile.findInstances().forEach(function (a) { if (!wavs[a.assetPath]) studio.project.deleteObject(a); });
-studio.project.save(); L("saved");
+    var snd = ev.groupTracks[0].addSound(ev.timeline, "SingleSound", 0, SEC); snd.audioFile = asset; snd.length = SEC;
+    ev.addMarkerTrack().addRegion(0, SEC, "Loop", 1);
+    return ev;
+}
+// pool = one event whose song list holds the songs of EVERY slot marked "pool" (the stages); each of those slots has it as one more entry
+//         of its own list, so the tool can make a stage pick from all the stage songs by giving that entry the whole chance.
+var songsOf = {}, pool = null;
+man.slots.forEach(function (m) { var l = songsOf[m.event] = []; for (var i = 1; i <= N; ++i) l.push(song(m.event + "_" + pad(i), m.bus)); });
+function list(ev, events) {
+    // the song list sits on a parameter that nothing ever changes, so it starts with the event and plays for as long as the event does
+    var par = ev.addGameParameter({ name: "smt_song", type: studio.project.parameterType.User, min: 0, max: 1 });
+    var multi = ev.groupTracks[0].addSound(par, "MultiSound", 0, 1);
+    events.forEach(function (s) { var es = studio.project.create("EventSound"); es.event = s; multi.relationships.sounds.add(es); });
+    return multi;
+}
+if (man.pool) {
+    var all = []; man.slots.forEach(function (m) { if (m.pool) all = all.concat(songsOf[m.event]); });
+    pool = make(man.pool); L("pool " + man.pool + " songs=" + list(pool, all).sounds.length);
+}
+function slot(m) {
+    var songs = songsOf[m.event].concat(m.pool && pool ? [pool] : []);
+    var ev = make(m.event, m.bus);
+    var multi = list(ev, songs);
+    L("slot " + m.event + " songs=" + multi.sounds.length + " out=" + ev.mixerInput.output.name);
+    return ev;
+}
+var made = {}; man.slots.forEach(function (m) { made[m.event] = slot(m); });
+if (man.split) {
+    var s = man.split, ev = make(s.event, s.bus);
+    var par = ev.addGameParameter({ name: s.parameter, type: studio.project.parameterType.User, min: 0, max: 1 });
+    [[s.low, 0], [s.high, 0.5]].forEach(function (h) {
+        var x = ev.groupTracks[0].addSound(par, "EventSound", h[1], 0.5); x.event = made[h[0]];
+        x.isAsync = true; x.isCutoff = true;      // leaving its half of the parameter stops it (it would play on otherwise) ...
+        var m = x.addModulator("ADSRModulator", "volume"); m.attackTime = 0; m.releaseTime = s.fadeMs;      // ... over a short fade
+        L("split half " + h[0] + " from " + h[1] + " fade " + m.releaseTime + " ms");
+    });
+}
+var o = studio.system.getFile(dir + "/../made.json"); o.open(studio.system.openMode.WriteOnly); o.writeText(JSON.stringify(ids, null, 1)); o.close();
+studio.project.save(); L("saved " + Object.keys(ids).length + " events");

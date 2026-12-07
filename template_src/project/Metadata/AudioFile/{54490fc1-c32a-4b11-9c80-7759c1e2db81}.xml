@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{54490fc1-c32a-4b11-9c80-7759c1e2db81}">
+		<property name="assetPath">
+			<value>mus_stage_hyperboreanharbor_06.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.02</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{06775127-d7dc-401a-953a-74b1f646b8c2}</destination>
+		</relationship>
+	</object>
+</objects>

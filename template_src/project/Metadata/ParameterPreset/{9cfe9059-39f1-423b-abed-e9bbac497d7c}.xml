@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{9cfe9059-39f1-423b-abed-e9bbac497d7c}">
+		<property name="name">
+			<value>smt_song (3)</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1eb34a67-6245-4b82-92c0-5daaa0964a5c}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{3408a5c9-2d66-4321-8f85-4ef6a19e4386}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{3408a5c9-2d66-4321-8f85-4ef6a19e4386}" />
+</objects>

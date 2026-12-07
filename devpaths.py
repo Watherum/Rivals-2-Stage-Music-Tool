@@ -6,7 +6,8 @@ H = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/") + "/"
 ABOUT = {"kit": "the Rivals 2 mod kit folder (contains Engine and Project)",
          "game": "the Rivals 2 install folder (contains Rivals2)",
          "music_workshop": "the private workshop folder of the original stage music pack",
-         "color_swap": "the Color Swap tool folder (contains portraits.py)"}
+         "color_swap": "the Color Swap tool folder (contains portraits.py)",
+         "fmod_studio": "the FMOD Studio folder (contains fmodstudiocl.exe); only dev/make_template.py needs it"}
 def get(name, required=True):
     """folder with forward slashes and a trailing slash; None when not set and not required"""
     v = os.environ.get("SMT_" + name.upper())

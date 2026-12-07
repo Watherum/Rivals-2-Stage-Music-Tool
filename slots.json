@@ -4,196 +4,560 @@
   "guid": "{15764dc1-c1e6-4e6b-b835-19279713af81}",
   "stage": "Aetherian Forest",
   "skin": "AetherianForest/Skins/Default/StageSkin_AetherianForest",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{e8b6c9d7-1c3e-4744-a818-5b5337959a74}",
+   "{3f253f94-7880-4ecb-bd00-efa6420b1238}",
+   "{d307e020-2470-431a-8a81-b9d7b7aa7381}",
+   "{73ad569f-4889-4628-bd0e-25c13126568f}",
+   "{94458a73-e798-4e2f-9357-3669e4daf3bb}",
+   "{dceacee7-0e15-4658-bb8f-32b482db9157}",
+   "{4037fbdb-7509-4b64-9715-45f6c834147f}",
+   "{0db5eb76-91bc-499a-80b4-d52b3f01fccb}",
+   "{f2408ada-151b-4ce0-ae0b-f5a50e550cb4}",
+   "{7d5caa24-b325-4ab3-b245-2263dfa7de90}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "airarmada",
   "guid": "{9328e308-7d97-48c3-8517-6621420a7a17}",
   "stage": "Air Armada",
   "skin": "AirArmada/Skins/Default/StageSkin_AirArmada",
-  "tab": "competitive"
+  "tab": "casual",
+  "songs": [
+   "{07dc975d-1e34-4bd3-af6e-539a7fa975e6}",
+   "{17488d94-ed37-4cc2-8dfd-0e8faee00c76}",
+   "{3723b39e-3150-422e-92da-39e2282bcb0f}",
+   "{60586ae6-3cd4-4d6e-a33f-93bf7ef78de5}",
+   "{5abf912f-983d-4dd0-a138-79253577049d}",
+   "{b72be777-b6a4-44e7-b254-804c3d115d5e}",
+   "{19f04425-0356-43f1-a873-09fb6056516b}",
+   "{cfc556da-60e3-40f0-aef5-2cdeea04ec40}",
+   "{ea5afb92-e168-4dbc-84f2-a2f821f0edb5}",
+   "{1bcb00ec-7536-44b2-9efc-a01720d34e34}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "armadaflagship",
   "guid": "{85f8d200-d6f1-400d-9950-9a0ec082dc3b}",
   "stage": "Armada Flagship",
   "skin": "MetalRefinery/Skins/ArmadaFlagship/StageSkin_ArmadaFlagship",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{1bf04614-2167-47a3-b02c-3ea2f097b489}",
+   "{2c94999d-8d74-4131-94d0-dd605fff1e3d}",
+   "{d3e0d627-f125-4350-9851-6df5d3ce5cc6}",
+   "{a0630184-5bc0-485c-8a47-16cd5d093b9a}",
+   "{c1686a19-1a6f-4748-97b3-1b88a16c858e}",
+   "{064bb156-7723-4af5-ae7f-1a7e3c08c936}",
+   "{a1d20ece-2ea1-426a-acbb-a54294175fbb}",
+   "{5716c7d2-1dcd-47ec-83e8-08f8aec10a02}",
+   "{2f7a2b7d-a231-4c6c-8ea0-d0672d3eaecd}",
+   "{18008915-7851-4f80-95e9-5f654b9b0860}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "crystaloasis",
   "guid": "{b39d8ce6-076f-4329-8dae-cfe6b1236bb9}",
   "stage": "Crystal Oasis",
   "skin": "RockWall/Skin/CrystalOasis/StageSkin_CrystalOasis",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{01f0cacc-f0da-4c36-a836-9926fcdbacd4}",
+   "{7fd88ba2-c098-4d4d-a365-ca09546dc0a7}",
+   "{545a953a-a866-4a5c-b1b8-b467543e3ce4}",
+   "{671099c8-b656-4987-8f01-1cfe120544cf}",
+   "{15bca449-6f00-4d2f-abee-2787550dad0b}",
+   "{98bf7642-6cf6-4214-8d2f-f903b0fd95d9}",
+   "{6d578b08-0143-45fd-8277-6e6a46c3e366}",
+   "{0de5f47d-5a1b-4e5a-ae24-eeada7005eaf}",
+   "{263fc1aa-901f-45f1-90ac-caedc302719b}",
+   "{6fd09f19-4cd3-4c9e-808c-cb4b07134401}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "firecapital",
   "guid": "{6f39bab7-d2b9-41c4-a603-7e9bb46a4fe5}",
   "stage": "Fire Capital",
   "skin": "FireCapital/Skins/Default/StageSkin_FireCapital",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{dfb08d11-c3ce-4eec-9479-79fd1ef15cb7}",
+   "{3b164c23-d63f-4b0b-ab82-4cc66172b555}",
+   "{8c9e518b-2be0-4a4f-83da-d6aa0ff8e1dc}",
+   "{5e5ad3a6-b5fe-4866-8c84-daea09d3d5c4}",
+   "{1c052f56-2430-4954-94c7-13f6e6ea0454}",
+   "{30b02ac7-2ab5-4007-aae8-0c491206a962}",
+   "{39639c72-ebf4-4a1e-99f4-32f093ccabae}",
+   "{9947f8e8-1711-489d-ac20-3b5b31da318a}",
+   "{0ea57a09-a45d-4c89-a5ee-d21c025cc86e}",
+   "{73116c66-b2fc-4bb7-86ef-6db4ce72872b}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "firecapitallowpoly",
   "guid": "{8c0bd97c-e5b4-4804-a7eb-1fbc61994d2a}",
   "stage": "Fire Capital (low-poly)",
   "skin": "FireCapital/Skins/LowPolyFireCap/StageSkin_LowPolyFireCap",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{abd994a8-15f5-4bc8-95fe-0c492043b226}",
+   "{16038e1c-5587-40c7-92e1-601d463666bf}",
+   "{5a9ab1c2-0ac5-432b-a648-ac6204b00ff8}",
+   "{611270fb-c22a-439b-88bf-8179a3bea9e9}",
+   "{4d905a5d-347b-43c8-8233-10669275bbf3}",
+   "{f5059547-de34-41a7-9533-d155b9151c87}",
+   "{24d07b5c-1a16-46e3-9cb8-29c211d73eb7}",
+   "{a4e6ae04-1874-4ced-aaae-20a7ea7dc0fb}",
+   "{73d00f1c-37e6-42a7-9299-89c3e4790879}",
+   "{afbd03a3-ec46-4720-8b1c-a582029f0f50}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "forestunderstory",
   "guid": "{75a03b8c-3a6a-4e47-8117-ce1f4a90bd09}",
   "stage": "Forest Understory",
   "skin": "ForestUnderstory/Skins/Default/StageSkin_ForestUnderstory",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{269956a6-e984-4bd0-92e4-e898e770099e}",
+   "{18d3c743-7c02-45f8-afee-beeee228222d}",
+   "{4dd86289-b681-4149-89f8-520c7e203109}",
+   "{bc6508d6-2ef8-4800-9436-60ecde7fb71a}",
+   "{30271a14-9e85-490c-9ba6-3c87a0299411}",
+   "{724f5429-a617-4501-a054-1faf3ba54a95}",
+   "{f84cb3ac-4257-4dae-9bcc-14cd9c7e6016}",
+   "{a39b5207-92a3-460d-8370-eeb5d975965c}",
+   "{9e7551da-b7e2-4878-b653-432c0da76616}",
+   "{9e9c68ba-2638-4040-8ae9-082716cd85fe}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "godaidelta",
   "guid": "{48518e97-ca3e-4130-8b90-3d92a82b6185}",
   "stage": "Godai Delta",
   "skin": "GodaiDelta/Skins/Default/StageSkin_GodaiDelta",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{e7bffe0b-bc60-41eb-a0ab-3219342d62b2}",
+   "{015d2e28-42f3-4cb5-b768-157085ffb958}",
+   "{57d120f5-7932-444d-b70d-be394782f69f}",
+   "{a2a427d6-465f-48fa-9712-8f988624d1d4}",
+   "{3846092d-f053-462d-a82a-5a27209f3848}",
+   "{41e151d3-db51-4ef9-bfa1-921acd488b98}",
+   "{fa36f0bc-3efe-4e37-b2ce-fa2cee0f673e}",
+   "{8dc98b1d-d6f1-4b9d-aa0d-126eb92bd2c1}",
+   "{412c4a62-2e41-4309-8f1e-2541fcbad7a4}",
+   "{dbb6e74f-ce1a-43ff-8f20-ed5fc4cd824b}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "hodojo",
   "guid": "{205d6d0e-703e-4583-9fbc-dc62752774b4}",
   "stage": "Hodojo",
   "skin": "Hodojo/Skins/Default/StageSkin_Hodojo",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{4fed00c0-860a-46f6-815d-8abb200b00f2}",
+   "{69fc4de7-b0fe-460a-af07-5424738079cf}",
+   "{bd7abba8-57b7-4475-8938-b946d3785e31}",
+   "{4dda306f-7a94-487c-9d4a-81c44ee6ea2a}",
+   "{47a71dd8-4606-4b28-aaf1-ab702310c597}",
+   "{83a96876-7831-49b1-9f8c-303b8748c4f1}",
+   "{5a6d54b2-ead5-4bd0-b73f-f06d5ca3a64a}",
+   "{04d27983-07d7-497c-9cf6-d29978d83617}",
+   "{2f8bdd1b-f95b-4d1d-afcb-42f93a083479}",
+   "{4d985ae3-ce01-457a-8dae-7e23cc05ae07}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "hyperboreanharbor",
   "guid": "{47d8d276-d010-4f43-9018-3b506f6bc863}",
   "stage": "Hyperborean Harbor",
   "skin": "HyperboreanHarbor/Skins/Default/StageSkin_HyperboreanHarbor",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{6297c11a-9b64-4ca9-b3aa-40d0ce45acb4}",
+   "{b38d81a3-11ec-49bc-be3e-91ec9243aa6c}",
+   "{18c9a591-d6d6-4439-99aa-f952b95a28ac}",
+   "{5c79a640-0739-4246-8c9a-7035783fdacb}",
+   "{914fc59e-4b99-4dd1-bc46-29aed001d5a2}",
+   "{a913519e-d350-40a7-834e-a0cceb02364d}",
+   "{c91a3e05-ad57-48e0-900d-e78d2d7050a8}",
+   "{9b3b38c0-39c3-459a-b159-980a79754dbd}",
+   "{7b0a10d8-635a-4ea2-95b2-a750fa504dd7}",
+   "{0552461f-0e25-4400-bfc4-861f02d1f0b2}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "julesvale",
   "guid": "{0523400d-1156-436a-925d-4312e3f1568e}",
   "stage": "Julesvale",
   "skin": "Julesvale/Skins/Default/StageSkin_Julesvale",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{49e8ecbc-1c8e-4d01-a7cc-9dcaaa7167f0}",
+   "{4eaa0e7e-4d64-4b67-9421-e1d81f6d7252}",
+   "{56dc6bfb-5dad-40f2-a063-6cc551f1e9f8}",
+   "{618dd240-98d6-4124-a7df-9f1fc0f742fa}",
+   "{fc84d573-b539-404a-83c1-39e6030826bc}",
+   "{7aa97ea2-6b94-46f0-8953-bf35a9007828}",
+   "{9f9fcfa1-30fa-4b96-8041-ed7d46d0b6d7}",
+   "{1af47ab0-c540-48a1-a39d-cab66dc48b42}",
+   "{9c540e6d-7dc4-4b44-8bcd-79b9e703c63d}",
+   "{b4b03677-527a-4808-a601-5497d24734d2}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "merchantport",
   "guid": "{10047c52-61aa-4a71-beea-05acfb22adbe}",
   "stage": "Merchant Port",
   "skin": "MerchantPort/Skins/Default/StageSkin_MerchantPort",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{6485f106-99a1-48ee-97d9-75d3becc3878}",
+   "{5a8bad73-18cd-4235-bab2-77c4222885a0}",
+   "{3214f4ee-8dab-40ad-8dd5-5323cea1af77}",
+   "{c5a01d8f-6972-41f9-9686-e7b35511d7f2}",
+   "{9064ffd6-b632-42d9-a8c1-25c483d294de}",
+   "{496c5d4a-6c7c-4588-b666-42c463b11b67}",
+   "{279b0e5a-857a-4346-8d14-7c57b46fd361}",
+   "{677df2e2-307b-402e-810c-769a42c0303d}",
+   "{69d80aab-3b99-4cc2-b73a-14a21af04554}",
+   "{d7f5e3a5-49fb-4936-b4f3-4b9458526e43}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "metalgraveyard",
   "guid": "{21af9f32-ac41-424d-a850-823ac0153c2f}",
   "stage": "Metal Graveyard",
   "skin": "AetherianForest/Skins/MetalGraveyard/StageSkin_MetalGraveyard",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{115ed540-d8ef-4886-90aa-7ffb1464ea7f}",
+   "{aa86aa36-c8ee-49b7-8c48-00df5a06949f}",
+   "{6341c7e5-dd65-4737-a647-6c215c3a30e2}",
+   "{1901a175-d92c-4dcc-ba21-618f5cd3b67c}",
+   "{e587954b-deef-4604-981e-6bba26924422}",
+   "{924561dd-998a-4922-a641-f4f30f90ad25}",
+   "{71eb0b1a-c3f4-44c2-9cee-d71848422e29}",
+   "{8fca5b9b-5988-402c-854c-53fd8a8c0d6d}",
+   "{ce848696-8779-4aa4-bb67-50ac8befee68}",
+   "{7fbe1164-4dd3-46e8-97cb-8c7709457c6f}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "metalrefinery",
   "guid": "{4e0048bf-780e-47e2-8f28-eecd4ae7ed00}",
   "stage": "Metal Refinery",
   "skin": "MetalRefinery/Skins/Default/StageSkin_MetalRefinery",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{591c8441-e667-4c55-b20d-6c3405c7805c}",
+   "{eefdea9b-ebf4-42d3-8643-974608e14f6b}",
+   "{8b8d11c9-a808-4ccb-82af-7b4d70879de8}",
+   "{c2597fce-b6c8-44b9-81d6-307c61200a4e}",
+   "{9a35a4d7-f690-4b30-ba28-73dd725f8bca}",
+   "{77392dd9-4a93-49f1-82e2-9630d3b9265a}",
+   "{14b1f295-3bed-432d-b808-d2bcfab91a26}",
+   "{87df02c5-3c5e-44df-95c9-7fb233198de9}",
+   "{776dd19f-92e5-4331-95f8-89f75154250f}",
+   "{e265afc0-e3ff-4050-a234-dbb10a6d3787}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "rockwall",
   "guid": "{8531050b-3642-4e07-8806-8d767e7fd90a}",
   "stage": "Rock Wall",
   "skin": "RockWall/Skins/Default/StageSkin_RockWall",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{ef576d4f-c66a-4072-b913-cee821cbcdf9}",
+   "{7612a0b9-4624-4de8-8983-ec10aece39f6}",
+   "{4ecbfcbd-5655-44be-af20-3a2ee3988ffc}",
+   "{1e951aec-0c6f-49fb-82d6-8b456c0728d2}",
+   "{c7cf32cb-1971-4a5a-ad7c-662fb95ffe48}",
+   "{cc33bd29-f6e5-4390-b4a8-98546200ed63}",
+   "{1bdec3cc-3e76-4fa4-99a7-199e1557ee1c}",
+   "{5da0c626-fbc5-483d-8917-f6fab7613954}",
+   "{1ffe1597-ef1f-4bff-8a15-4b06960d8842}",
+   "{6f6fa0c8-7c52-47c6-9b57-8dc120570757}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "rustfields",
   "guid": "{8a90e591-67ac-42ba-b500-f8e047cecabc}",
   "stage": "Rustfields",
   "skin": "ForestUnderstory/Skins/Rustfields/StageSkin_Rustfields",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{c2f9d2ba-61e5-4bf9-a564-56d1b2398079}",
+   "{6c356721-981a-4561-9a5b-f2e0066f860f}",
+   "{c281db2a-44b0-4dd6-8a50-3615c2bd7ded}",
+   "{2f72a32f-f347-4605-a795-29e984a332a0}",
+   "{5db39787-7572-498e-ae20-abf16b30791c}",
+   "{1bed7690-58f3-4aff-93b8-b6554221a397}",
+   "{5905335d-afa4-4757-bc4f-a0b58083a98c}",
+   "{1dd195a3-b6fa-47fc-86db-4fc4a7a009fe}",
+   "{77dfe2f3-9572-4cbe-935f-a5c5b986837e}",
+   "{f7b887dc-9274-497a-afa6-f00c5de6e49c}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "stormsweptpillar",
   "guid": "{fde648a4-8735-49ce-ba69-f3fc82bf1937}",
   "stage": "Stormswept Pillar",
   "skin": "StormsweptPillar/Skins/Default/StageSkin_StormsweptPillar",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{b4d0cd2a-a136-4e09-999e-69496fc35168}",
+   "{d2d57e37-132b-4c6f-ae8f-28fcaa38c315}",
+   "{85ed9ea9-aa27-4ae0-8e70-df05d57252bb}",
+   "{a71b558e-479e-4ddd-8f32-4b74d343680a}",
+   "{b38d9122-afe1-4929-8e38-67b2b43c0ba3}",
+   "{9245fe65-f2e2-412e-b74c-9996cbc2bb67}",
+   "{21ee9ea8-61ab-45b4-9969-70bd92802675}",
+   "{2eac3a85-c0b4-4839-96f7-9de65ecf5e40}",
+   "{b4f99ed5-af79-4bcb-b884-bdf909272a78}",
+   "{08d22315-86d0-455a-aa3f-742e68a53c18}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "tempestpeak",
   "guid": "{2edda502-d389-4e9c-bbc8-d7ee7c52b331}",
   "stage": "Tempest Peak",
   "skin": "TempestPeak/Skins/Default/StageSkin_TempestPeak",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{bd0bb8d2-5aa0-409c-a5e8-a7eb6b52e012}",
+   "{9c595944-7744-44a1-84ea-dfdadbf3710d}",
+   "{5b57a7b9-a1a8-4208-87a5-5ffa778d1a8b}",
+   "{78f765f2-42a8-4fb7-9de5-841c7c6b35e8}",
+   "{78389091-77f4-4556-b1c7-e309f2e451de}",
+   "{2960c459-f809-4852-925d-7477a6c5a5b1}",
+   "{fbbccf35-ba82-423a-987c-91439c9d5d6e}",
+   "{9a014b90-54fe-4d8e-8a1f-3123a2213a93}",
+   "{2069093a-4d89-4753-ba0f-07d261cfc20a}",
+   "{1d29c23f-5e68-4eba-b125-71cb8425d139}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "undergroundarena",
   "guid": "{3c7065c3-2255-4e40-8385-0139c29cdee9}",
   "stage": "Underground Arena",
   "skin": "GodaiDelta/Skins/UndergroundArena/StageSkin_UndergroundArena",
-  "tab": "competitive"
+  "tab": "competitive",
+  "songs": [
+   "{28628470-ed8d-4280-83cf-40c3d47f07fd}",
+   "{032c0d06-5b34-49e3-96b4-34746024f14e}",
+   "{8eced302-b001-46ef-81ac-9c6e93540660}",
+   "{2de5e319-38af-4a04-898a-adb2f6f3ac26}",
+   "{c5b4a4c2-3d87-46c2-95e4-ed91c92c0ea5}",
+   "{1b2b6517-cc80-4090-b8ba-c8ffca5e212e}",
+   "{3e8ab5dd-e72f-44c7-8762-b61df5be1c9e}",
+   "{e3edbcf0-dc8b-456b-8a4a-237152edaded}",
+   "{7da65889-f8a9-4d27-9b76-d5929004a91f}",
+   "{c0db4763-d6a8-4166-bb7d-cab9a032d07f}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "armadafleet",
   "guid": "{5527c409-6dcf-4750-a5f2-ef796e98289a}",
   "stage": "Armada Fleet",
   "skin": "ArmadaFleet/Skins/StageSkin_ArmadaFleet",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{bff745af-e969-44e9-9a1a-f78300fa3c5c}",
+   "{74d8e9cb-83cf-4493-9494-2fc4c434cfca}",
+   "{304b0822-14a5-4016-8906-0e225ed4b6be}",
+   "{cc1c5483-b747-40c7-bfd1-c3f67d76e500}",
+   "{83be2241-4203-46ca-8527-154689b329d3}",
+   "{67000b28-e6b5-41a0-bc71-5902228fb4fe}",
+   "{47292ca2-73ef-403e-836c-9caa5eb606a9}",
+   "{26f49911-b93b-4e09-bfb5-c35690d3b268}",
+   "{6773c305-6357-4462-8189-1a88e51df8cf}",
+   "{8b616756-6117-421f-bbf5-89a1f024e6f0}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "crystalvalley",
   "guid": "{3a319008-70fc-4dde-bd80-3b8a73c71759}",
   "stage": "Crystal Valley",
   "skin": "CrystalValley/Skins/StageSkin_CrystalValley",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{14a23d78-e873-48dc-b209-bd5263c77e2c}",
+   "{e6eb0df7-c5af-4e48-8535-5d07facfab35}",
+   "{8b8f093f-8e53-4b07-87ac-6434999eefd9}",
+   "{1b237e9f-834d-4c37-bb73-ed5b0d121292}",
+   "{bbf62a36-9faa-4874-80d4-a91463db4051}",
+   "{bedfec9b-fc17-4cc4-8dc1-a74ec5e4336b}",
+   "{783b9175-ffd8-479e-a500-dcdc07ba00e6}",
+   "{6ccc1662-56c3-4392-a463-5817749cacd3}",
+   "{3beaec0b-872d-4113-8fb4-18173d89cf9f}",
+   "{f70d6c63-82cb-4519-980a-fee50589df27}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "firetower",
   "guid": "{8a15e204-a4e1-417c-82d9-3acd51b9969a}",
   "stage": "Fire Tower",
   "skin": "FireTower/Skins/Default/StageSkin_FireTower",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{d50a7e55-9352-44be-9b9f-5def2cbd060a}",
+   "{86031f67-48ab-44e1-9e9e-94c5e71463d8}",
+   "{5d31fd9f-b62d-40be-bd61-d45fee194b6d}",
+   "{efb7dac5-6a27-4be3-9c57-de6f71127c3a}",
+   "{ed356c43-8ac7-49f6-b2dd-0a26569a289a}",
+   "{51c13664-967e-4098-93e5-591adaed8995}",
+   "{136fbd9f-f81e-49bb-bf98-37f52855907a}",
+   "{c0454b8e-0db2-4ad8-83ec-d7e16cb0ab42}",
+   "{63765f5c-b244-4f9f-bf40-47ec467a9b51}",
+   "{1dba3d28-1ec0-4c70-a898-ad9098ea875d}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "frozenharbor",
   "guid": "{52232f40-eba2-41d5-b6b5-28d430638048}",
   "stage": "Frozen Harbor",
   "skin": "FrozenHarbor/Skins/Default/StageSkin_FrozenHarbor",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{1a40e8af-8002-48ef-ada9-e036f392f015}",
+   "{d3e114b0-a5c6-4958-b197-bfdfd2976290}",
+   "{fde0279e-a090-44c5-85d2-baa1f6c348d6}",
+   "{19a3b626-23d9-413d-b6f5-123969a971f2}",
+   "{0ecbf6ee-34d7-47c6-9a12-3e436d335a27}",
+   "{c2bc0593-d15a-43f4-a460-6345f1c171e5}",
+   "{69e52954-d295-413c-ad07-d02aa1eb80dd}",
+   "{3f898b22-90c7-48ff-98b7-7aeca165e8ec}",
+   "{8837f092-c50b-4213-a102-24b6a14c90d7}",
+   "{c387f65e-c8bd-4ab8-beac-ecaad5232f0c}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "julesvaleskyline",
   "guid": "{4ba83a5b-44f7-4a9a-a5c2-91df0ff8fd75}",
   "stage": "Julesvale Skyline",
   "skin": "JulesvaleSkyline/Skin/StageSkin_JulesvaleSkyline",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{7e64d582-7994-4e07-a52a-89e7ad7bdb30}",
+   "{23e95fe3-cfb9-4366-81da-48a1f73ed782}",
+   "{cab27322-037f-468a-b163-a64ba74e7245}",
+   "{7279bda3-42b9-4976-802e-0d3d3868f240}",
+   "{8f0a07e9-cc15-497e-bb4e-845c1c1215fb}",
+   "{212f15fb-18b5-4cea-9c7c-8fc55ca56edd}",
+   "{6369d3ac-b669-4743-8fd3-029a81d0ad9e}",
+   "{831f63d0-06cf-4472-a9ad-6abfd1b367e7}",
+   "{96944f59-3185-4d92-960c-67c750306ad9}",
+   "{38f94794-326a-48d3-843e-422caad06a55}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "sinkingshipwreck",
   "guid": "{9654765c-635c-462a-b88e-56ef789c7af5}",
   "stage": "Sinking Shipwreck",
   "skin": "SinkingShipWreck/Skins/Default/StageSkin_SinkingShipwreck",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{4308fd49-348d-43b7-9ce1-189dfd33a262}",
+   "{233da551-46da-4695-a821-76901401e54b}",
+   "{d078f569-8181-466c-aba6-3aa43f33b287}",
+   "{1f61873a-6915-43df-a720-d7b4241f711c}",
+   "{b1fa82aa-6627-43fa-a008-3d38dcc2a0f7}",
+   "{b760d53c-20e1-4eda-8d6f-1ef5a537ba29}",
+   "{8c8f11d6-2860-4a26-b10c-402788bae441}",
+   "{70a2a058-02b8-4414-be17-ff247ef63831}",
+   "{e9f95ded-6535-4380-a3ac-4300c34b8993}",
+   "{5cb27a34-51fa-4a3b-b629-b1b366c84fe3}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "thunderoustempestpeak",
   "guid": "{0b0864ae-3642-410d-abde-0e2c2762ebfe}",
   "stage": "Thunderous Tempest Peak",
   "skin": "ThunderousTempestPeak/Skin/StageSkin_ThunderousTempestPeak",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{4d88b1f2-e777-42e6-a436-818a032c693b}",
+   "{85327279-c5d3-44e0-989d-0e7458cd4892}",
+   "{ca49071f-6a7f-4c73-8836-295224674247}",
+   "{3787872e-679d-4445-9879-3aeb5950c30c}",
+   "{86df1568-b861-459c-bace-d1acda8c48b3}",
+   "{1f052bff-c684-4670-a330-f21a6f53bccd}",
+   "{a4e2450c-3929-4d2e-ad60-2fabd7176fbc}",
+   "{a7ca4289-50cd-4e3d-a42c-ff39ca660a6e}",
+   "{87b5d366-e623-42e2-8157-2396eb012f44}",
+   "{dcc40803-afec-4244-86ef-aae47f302f4e}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "trainingdojo",
   "guid": "{1fb31807-70b7-4a31-b5a1-8b21633d18a3}",
   "stage": "Training Dojo",
   "skin": "TrainingDojo/Skins/StageSkin_TrainingDojo",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{6886dc5c-236d-4676-9629-7358b7089227}",
+   "{fe87562b-ade0-4157-ba68-2ec12ea786de}",
+   "{36cec702-b41a-46aa-b6a4-3d1f8b93ee8a}",
+   "{a53547c8-df23-454e-bcd4-49fc7eb02569}",
+   "{cd752373-c11f-4875-80cb-fe9bdfda35a9}",
+   "{9ef39087-4122-4209-8176-f45d42a3d369}",
+   "{a866204d-931f-4cdd-a62b-6ba9d8456ddc}",
+   "{533fa335-1425-4f20-b12a-e43f2a4fb557}",
+   "{575df577-7c41-4c83-a3c7-da5abe97d80b}",
+   "{554c8319-b922-4c00-9bab-c6bbd36ba17a}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "treetopbridge",
   "guid": "{84fe0ba0-5e0b-440f-a4b1-a8d2ad6862a1}",
   "stage": "Treetop Bridge",
   "skin": "TreeTopBridge/Skin/Default/StageSkin_TreeTopBridge",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{07374c4d-cfdd-4782-9181-b8de37e06ae1}",
+   "{22f16dbf-9d58-4349-ae63-3f3e85622a17}",
+   "{acf57be7-8d0a-4c6a-a27b-495ccafa8c6d}",
+   "{ed10cb6e-8d7a-41d7-88f5-a68cd82a637f}",
+   "{9fcd0c93-533d-4fac-9097-d98f88ccfffe}",
+   "{502009b8-7244-4bf7-b164-0f34417cb14d}",
+   "{25ba73f9-e3c8-4d1d-8c75-c795b21de33d}",
+   "{ea7ff580-4a45-4a15-aab5-dd4ecc742b13}",
+   "{bcf08eca-1bca-4202-8604-067f7f0d47c3}",
+   "{3a68bf6c-cd5a-4e1c-a9ee-6d7d0663d89c}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "volcanicthroneroom",
@@ -201,14 +565,41 @@
   "stage": "Volcanic Throne Room",
   "override": "FMOD/Events/Music/Stage_Music/mus_stage_emperor",
   "live_skin": "StageSkin_VolcanicThroneRoom",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{d0ab6b9b-b16c-400b-b700-ba356875d9f8}",
+   "{7dd44a58-6615-4543-bf33-8ecbd20a691e}",
+   "{9e854f0d-923b-42f8-b166-45a2cd863a91}",
+   "{2c0bc031-cb26-41ea-a5ac-e10814a57749}",
+   "{c051850c-0ad7-4e9d-827f-a8528f3554e8}",
+   "{86952c5e-caae-44c5-8de6-b02afe73f872}",
+   "{831e1804-7b43-43d6-9c0f-c723368b33b6}",
+   "{d30b8287-1689-4de5-9757-2d86b8907089}",
+   "{2e647a86-445b-42e0-81c8-e152a93b1539}",
+   "{56650a37-3fa4-49bf-a669-14928eeab4c2}"
+  ],
+  "stock": "{753e3360-437e-49e6-a404-3e9d900775f6}",
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "wallrun",
   "guid": "{04d4d968-823e-4ed6-9739-4c32bea69dae}",
   "stage": "Wall Run",
   "skin": "WallRun/Skin/StageSkin_WallRun",
-  "tab": "casual"
+  "tab": "casual",
+  "songs": [
+   "{9805c49f-7de8-4ea5-add4-4ddec661c17b}",
+   "{a8af7af6-19e8-432a-bad7-d14ca90c8e7f}",
+   "{d0ef592c-d429-492d-99a8-b91e4f4a3d92}",
+   "{f219f687-f3b6-4f48-b1e6-be5f465f94e5}",
+   "{9374dc9e-149c-43bd-92d5-892ad320b57b}",
+   "{cf5090ce-a7a3-4264-b8a5-3b6f86a12187}",
+   "{2277c2f6-d33a-48c9-aeb2-956ef618e9f2}",
+   "{9382cec2-1c12-4ec3-b12c-0f7afb915a22}",
+   "{65ad8bea-20aa-4e9b-bf10-45097d1452e4}",
+   "{ddca7855-fe60-47f9-9ece-842359ea23fb}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
   "key": "mainmenu",
@@ -216,6 +607,39 @@
   "stage": "Main Menu",
   "override": "FMOD/Events/Music/Menu_Music/mus_mainmenu",
   "live_skin": null,
-  "tab": "menu"
+  "tab": "menu",
+  "songs": [
+   "{585c7014-18df-41cf-aca1-6554360ffbe4}",
+   "{c1902edb-be22-4e2b-8425-2047af19c11c}",
+   "{b963781c-5a51-4e25-9eed-58639eb4657e}",
+   "{710bd0cd-9894-4b74-82e1-d408f58900cb}",
+   "{24a9d3bd-fdff-49ac-8ef9-1f976736ad77}",
+   "{e7d750c3-7da0-44cd-b737-aefa336f42c0}",
+   "{787eaa06-0ef5-4a16-b49c-f3defa7d6594}",
+   "{4be6809a-0e04-4917-bb1f-1d92596c67b7}",
+   "{7b293f66-2e1c-4d95-8682-35d85e38c6e9}",
+   "{97a4fc31-0f76-4bbb-be8d-b947c546710b}"
+  ],
+  "stock": "{f0b7a4f1-2b32-4a44-929d-a1b34e01e3bf}"
+ },
+ {
+  "key": "characterselect",
+  "guid": "{ef6aacfc-3a2c-49a6-b656-789d8a7f9501}",
+  "stage": "Character Select",
+  "with": "mainmenu",
+  "tab": "menu",
+  "songs": [
+   "{ab85c0f0-a874-4ae9-af18-b9bcd0d5327c}",
+   "{3332ee78-3abd-490a-a2fa-8687d1c4fba8}",
+   "{ec15c558-d9d2-4b64-bacc-42a023d74e11}",
+   "{89bd85b3-77fb-4fc6-b49b-b228dd47d538}",
+   "{55367194-a8eb-4db9-a97e-aefdb4bbdd9a}",
+   "{6491faeb-7060-4d2c-b856-9280f8fafc4b}",
+   "{a5e19111-be59-460e-b3ea-8ef7bb5dd179}",
+   "{fc3ed188-4813-4d12-a807-972ae68bce42}",
+   "{bc6b1586-391a-4ad1-8209-975b93c042c4}",
+   "{478ae7e9-d651-43b6-93cc-4063f35866e9}"
+  ],
+  "split": "{64cdd7dc-dd89-4608-bf9b-37444e243588}"
  }
 ]

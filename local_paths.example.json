@@ -2,5 +2,6 @@
  "kit": "C:/path/to/R2Kit",
  "game": "C:/Program Files (x86)/Steam/steamapps/common/Rivals 2",
  "music_workshop": "",
- "color_swap": "C:/path/to/Color-Swap-Rivals-2"
+ "color_swap": "C:/path/to/Color-Swap-Rivals-2",
+ "fmod_studio": "C:/Program Files/FMOD SoundSystem/FMOD Studio 2.03.09"
 }
