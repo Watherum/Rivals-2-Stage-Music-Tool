@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="ParameterPreset" id="{de8d601c-b4a6-4e6b-9e02-cb74a689b5cb}">
+		<property name="name">
+			<value>par_mus_menu</value>
+		</property>
+		<relationship name="folder">
+			<destination>{1eb34a67-6245-4b82-92c0-5daaa0964a5c}</destination>
+		</relationship>
+		<relationship name="parameter">
+			<destination>{90fb7a52-597e-4e51-be46-774585a6c361}</destination>
+		</relationship>
+	</object>
+	<object class="GameParameter" id="{90fb7a52-597e-4e51-be46-774585a6c361}" />
+</objects>

@@ -98,6 +98,10 @@
    "pool": true
   },
   {
+   "event": "mus_stage_eternalthroneroom",
+   "pool": true
+  },
+  {
    "event": "mus_stage_firetower",
    "pool": true
   },

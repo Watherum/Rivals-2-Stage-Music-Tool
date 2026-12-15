@@ -70,5 +70,21 @@ try:
         x, st = play(d, S["mainmenu"]["guid"], 4); got = {heard(x, i * st + 0.6, i * st + 0.95) for i in range(4)}
         want = {"FMOD/PrivateIntegrationData/BankLookup", S["mainmenu"]["override"]} | {x for s in T.SLOTS if "pool" in s and s["key"] in T.READY for x in T.core_files(s)}
         check("%s: shuffle: the menu keeps its own song, the pak holds every stage" % kind, got == {1600} and {f[len("Rivals2/Content/"):-7 if f.endswith(".uasset") else -5] for f in files} == want, got)
+    # two stages the game gives ONE music event: the first has the event itself replaced ("override"), the second its stage definition
+    # pointed at an event of its own ("repoint"). Each must be changeable without the other
+    names = lambda files: {f[len("Rivals2/Content/"):-7 if f.endswith(".uasset") else -5] for f in files}
+    for R in [s for s in T.SLOTS if "repoint" in s]:
+        O = [s for s in T.SLOTS if s.get("override") == R["shares"]][0]; RE = "Rivals2/Content/" + R["event"] + ".uexp"; OE = "Rivals2/Content/" + O["override"] + ".uexp"
+
+        d, files = build("r1", {O["key"]: trk(400)}, False); x, st = play(d, O["guid"], 1, 2.0)
+        check("%s alone: its song plays, %s keeps the game's music" % (O["stage"], R["stage"]), event_id(files[OE]) == O["guid"] and heard(x, 0.6, 1.9) == 400 and event_id(files[RE]) == R["stock"] == O["stock"]
+              and names(files) == {"FMOD/PrivateIntegrationData/BankLookup", O["override"], R["repoint"], R["event"]}, sorted(names(files)))
+        d, files = build("r2", {R["key"]: trk(600)}, False); x, st = play(d, R["guid"], 1, 2.0)
+        check("%s alone: its song plays, the game's event is left alone" % R["stage"], event_id(files[RE]) == R["guid"] and heard(x, 0.6, 1.9) == 600
+              and names(files) == {"FMOD/PrivateIntegrationData/BankLookup", R["repoint"], R["event"]}, sorted(names(files)))
+        d, files = build("r3", {O["key"]: trk(400), R["key"]: trk(600)}, False); x, st = play(d, O["guid"], 1, 2.0); y, st = play(d, R["guid"], 1, 2.0)
+        check("%s + %s: each plays its own song" % (O["stage"], R["stage"]), event_id(files[OE]) == O["guid"] and event_id(files[RE]) == R["guid"] and heard(x, 0.6, 1.9) == 400 and heard(y, 0.6, 1.9) == 600)
+        a = files["Rivals2/Content/" + R["repoint"] + ".uasset"]; e = files["Rivals2/Content/" + R["event"] + ".uasset"]; new = "/Game/" + R["event"]; old = "/Game/" + R["shares"]
+        check("%s: its stage definition names the new event and not the game's" % R["stage"], new.encode() + b"\0" in a and old.encode() not in a and new.encode() + b"\0" in e and old.encode() not in e)
     print("ALL OK" if not bad else "%d PROBLEM(S): %s" % (len(bad), bad))
 finally: shutil.rmtree(TMP, ignore_errors=True)

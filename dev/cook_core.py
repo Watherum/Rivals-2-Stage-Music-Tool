@@ -63,4 +63,5 @@ for s, sk, e in zip(slots, skins, evs):
         ready.append(s["key"])
         for f in files: os.makedirs(os.path.dirname(H + "core/Rivals2/Content/" + f), exist_ok=True); shutil.copy2(R + f, H + "core/Rivals2/Content/" + f)
 json.dump(ready, open(H + "core/ready.json", "w")); print("ready:", len(ready), "of", len(slots))
+subprocess.run([sys.executable, H + "dev/patch_live_skins.py"], check=True)      # "repoint" slots, then "override" slots: neither needs the kit
 subprocess.run([sys.executable, H + "dev/patch_event_overrides.py"], check=True)

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{58e421fc-ea8b-49ef-a68e-253f756c6b14}">
+		<property name="assetPath">
+			<value>mus_menu_css_01.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.02</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{06775127-d7dc-401a-953a-74b1f646b8c2}</destination>
+		</relationship>
+	</object>
+</objects>

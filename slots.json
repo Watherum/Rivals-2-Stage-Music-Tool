@@ -80,6 +80,29 @@
   "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}"
  },
  {
+  "key": "eternalthroneroom",
+  "guid": "{eb3f7700-e679-45ce-a944-5b6783e4fd1e}",
+  "stage": "Eternal Throne Room",
+  "repoint": "Maps/GameplayLevels/MerchantPort/Skins/FutureThroneRoom/StageSkin_FutureThroneRoom",
+  "tab": "competitive",
+  "songs": [
+   "{663ab77a-72d8-4a83-8000-a1718a364e43}",
+   "{9b708637-24aa-4061-963e-a061bbdbfa50}",
+   "{68a80482-eb72-4562-bf5a-8a4d30af1201}",
+   "{c0accb3c-b5f9-4457-b6bd-474e392b6cfc}",
+   "{dedbc5a9-cd44-421f-8539-9938aa9dc3ac}",
+   "{69698152-ba36-4fe9-b7ec-9c15d64f5c1b}",
+   "{faac9d77-2c64-4c28-8cd2-ca8f1e6e6330}",
+   "{d9d79fb9-909f-460d-88b8-28133e5a55ea}",
+   "{29a2679f-510b-41ff-8943-297055c21305}",
+   "{ba4f6403-4cc3-4cd6-91ba-729578f7a794}"
+  ],
+  "pool": "{ac3e75dc-21df-4281-9584-4da5d1d31f7e}",
+  "event": "FMOD/Events/Music/Stage_Music/smt_eternalthrone",
+  "shares": "FMOD/Events/Music/Stage_Music/mus_stage_emperor",
+  "stock": "{753e3360-437e-49e6-a404-3e9d900775f6}"
+ },
+ {
   "key": "firecapital",
   "guid": "{6f39bab7-d2b9-41c4-a603-7e9bb46a4fe5}",
   "stage": "Fire Capital",

@@ -1,7 +1,8 @@
 """Developer step (not part of the user tool): makes the core/ files of the stages that take their music through an EVENT OVERRIDE.
    A slot in slots.json with "override" instead of "skin" is a stage whose StageSkin the mod kit does not have (a stage newer than the kit).
    Its music is changed by replacing the game's own music event asset with a copy that carries this tool's event id, which only works
-   when no other stage uses that event (checked below). The copy is the live game's cooked asset with 16 bytes changed, so this needs
+   when no other stage uses that event (checked below; a stage that does and has a "repoint" slot of its own does not count: see
+   patch_live_skins.py, which has to run first). The copy is the live game's cooked asset with 16 bytes changed, so this needs
    no Unreal editor and no mod kit update. cook_core.py runs this at its end. RE-RUN after a game update.
    The replaced event's own id is written to slots.json as "stock": the tool uses it to keep the game's main menu music playing when
    only the character select music is replaced."""
@@ -23,7 +24,8 @@ for s in slots:
     rel = s["override"]; n = os.path.basename(rel); ok = False
     try:
         assert gp.directory_of(n + ".uasset") == "Rivals2/Content/" + os.path.dirname(rel) + "/", "the game has no such event asset"
-        u = users.get("/Game/" + rel, []); want = [s["live_skin"]] if s.get("live_skin") else []      # no live_skin = not stage music (the main menu)
+        moved = [os.path.basename(r["repoint"]) for r in slots if r.get("shares") == rel and r["key"] in ready]      # skins the tool points at another asset
+        u = [x for x in users.get("/Game/" + rel, []) if x not in moved]; want = [s["live_skin"]] if s.get("live_skin") else []      # no live_skin = not stage music (the main menu)
         assert u == want, "the event is used by the stages %s, expected %s" % (u, want)
         a = gp.read_file(n + ".uasset"); e = bytearray(gp.read_file(n + ".uexp"))
         # cooked FMODEvent: 2 header bytes (one property), the event id as 4 little-endian uint32, 4 zero bytes, package end tag

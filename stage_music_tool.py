@@ -4,7 +4,7 @@ No FMOD Studio needed: bankpatch.py writes the bank from template/. Needs ffmpeg
    python stage_music_tool.py            the window
    python stage_music_tool.py --build <dir>   build from settings.json into <dir> without the window (for checks)"""
 import hashlib, json, os, re, subprocess, sys, threading, shutil, struct, tempfile, time, wave, zlib
-VERSION = "2.0.0"                                 # raise this before every release; the release's tag on GitHub must be the same number (v1.1.0)
+VERSION = "2.1.0"                                 # raise this before every release; the release's tag on GitHub must be the same number (v1.1.0)
 REPO = "Watherum/Rivals-2-Stage-Music-Tool"
 UPDATE_API = "https://api.github.com/repos/%s/releases/latest" % REPO       # the newest published release
 UPDATE_FROM = "https://github.com/%s/releases/download/" % REPO            # the only place an update is ever downloaded from
@@ -250,6 +250,7 @@ def core_files(s):
     or, for a slot the mod kit has no stage definition for ("override": a stage newer than the kit, the main menu), the game's own music
     event replaced by one that plays this tool's event. Character select ("with") plays through the main menu's replaced event"""
     if "with" in s: return core_files(SLOT[s["with"]])
+    if "repoint" in s: return [s["repoint"], s["event"]]      # a stage the kit lacks that shares its music event with another stage: the game's own stage definition pointed at an event of its own
     return [s["override"]] if "override" in s else ["Maps/GameplayLevels/" + s["skin"], "StageMusic/mus_stage_" + s["key"]]
 def event_asset(uexp, guid):
     """a cooked FMOD event asset's .uexp with another event id written in: 2 header bytes, the id as 4 little-endian uint32, 4 zero bytes, end tag"""
@@ -303,11 +304,15 @@ def build(settings, outdir, progress=lambda m, f: None):
     if stages and not shuffle:              # without shuffle no stage may hold on to the pool (an event keeps the audio of every event it can play in memory):
         spare = [g for s in stages for g in s["songs"] if tracks[g] is SILENCE]      # its entry in each stage's list plays a silent, unused song instead
         refs[stages[0]["pool"]] = spare[0] if spare else stages[0]["songs"][0]
+    keep = []                               # a replaced game event that another stage plays too: that stage gets its own event, which plays the game's music
+    for s in use:
+        for r in SLOTS:
+            if "override" in s and r.get("shares") == s["override"] and r not in use and r["key"] in READY: keep.append(r); ids[r["event"]] = r["stock"]
     os.makedirs(outdir, exist_ok=True)
     sizes = bankpatch.build(H + "template/%s.bank" % BANK, H + "template/%s.assets.bank" % BANK, outdir + "/%s.bank" % BANK, outdir + "/%s.assets.bank" % BANK, tracks,
                             compress=comp, progress=encoding, weights=weights, refs=refs, pool_weights=pw)
     progress("Writing the music pak ...", (total - 2) / total)
-    rel = ["FMOD/PrivateIntegrationData/BankLookup"] + sorted({x for s in use for x in core_files(s)})
+    rel = ["FMOD/PrivateIntegrationData/BankLookup"] + sorted({x for s in use + keep for x in core_files(s)})
     files = {"Rivals2/Content/" + r + e: open(CORE + r + e, "rb").read() for r in rel for e in (".uasset", ".uexp")}
     for r, g in ids.items(): files["Rivals2/Content/" + r + ".uexp"] = event_asset(files["Rivals2/Content/" + r + ".uexp"], g)
     pakwriter.write_pak(outdir + "/" + PAK, files)

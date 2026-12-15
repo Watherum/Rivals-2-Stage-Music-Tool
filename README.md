@@ -10,7 +10,7 @@ This is a fan-made tool. It is not affiliated with or endorsed by the makers of 
 
 ## What it does
 
-- Custom music for 30 stages and two menus, in three tabs: **Competitive Stages** (18), **Casual Stages** (12) and
+- Custom music for 31 stages and two menus, in three tabs: **Competitive Stages** (19), **Casual Stages** (12) and
   **Menus** (Main Menu and Character Select).
 - **Shuffle**: one switch makes every stage pick from all the stage songs you added.
 - **Several songs per stage**: give a stage up to 10 songs and one of them is picked at random each time the stage starts.
@@ -250,6 +250,11 @@ pre-release), the release needs an `.exe` attached, and the repository has to be
   `core/` holds the game's own music event with this tool's event id written into it, which works because no other stage
   uses that event. In `slots.json` these entries have `override` instead of `skin`. The main menu event plays on the
   game's own menu music bus.
+- Eternal Throne Room (a Merchant Port skin, also newer than the kit) plays the same game event as Volcanic Throne Room, so
+  replacing the event would change both. Its entry has `repoint`: `core/` holds the game's own cooked stage definition with
+  the music event's name swapped for one of the same length (`smt_eternalthrone`, so nothing else in the file moves), and
+  an event asset of that name. When only Volcanic Throne Room has songs, the build still includes Eternal Throne Room's
+  definition, with its event playing the game's own music.
 - The game plays one event for all its menus and tells it which menu is open through a parameter (`par_mus_menu`: 0 on the
   main menu, 1 on character select). With character select music, the game's menu event is replaced by a "split" event
   that has the same parameter and plays the main menu songs or the character select songs by its value. Without main
@@ -267,7 +272,9 @@ These steps need the Rivals 2 mod kit, FMOD Studio is not needed, and the folder
    character, usually): the game only loads the banks named in the list, so an old list leaves the new sounds silent.
    The new bank files are borrowed from the game for the run, so this does not need an updated mod kit.
 2. `python dev/cook_core.py` re-cooks the stage definitions and checks each one against the live game. Needed when an
-   update changes a stage. It ends by running `dev/patch_event_overrides.py` for the stages that are newer than the kit.
+   update changes a stage. It ends by running `dev/patch_live_skins.py` and `dev/patch_event_overrides.py` for the
+   stages that are newer than the kit; those two read only the game's files, so they can also be run on their own,
+   in that order, without the kit's editor or closing anything.
 3. `python build_exe.py` rebuilds the exe.
 
 ## Rebuilding the template bank (for developers)
